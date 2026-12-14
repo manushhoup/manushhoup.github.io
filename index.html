@@ -43,4 +43,43 @@ nav .btn[aria-pressed=true]{background:#ffd54a;border-color:#ffd54a}
 <header>
   <img src="logo.png?v=2" alt="Manush Hou Prothome logo">
   <h1><span class="en">Manush Hou Prothome<br><small>Be Human First</small></span><span class="bn">মানুষ হও প্রথমে</span></h1>
-  <p><span class="en">Raising the next generation with values, manners and compassion.</span><span class="bn">ভালো মূল্যবোধ, আদব-কায়দা ও মমতা দিয়ে গড়ে উঠুক আগামী প্রজন্ম
+  <p><span class="en">Raising the next generation with values, manners and compassion.</span><span class="bn">ভালো মূল্যবোধ, আদব-কায়দা ও মমতা দিয়ে গড়ে উঠুক আগামী প্রজন্ম।</span></p>
+  <p><a class="btn" href="#contact"><span class="en">Contact Us</span><span class="bn">যোগাযোগ করুন</span></a></p>
+</header>
+<section class="alt"><div class="wrap">
+  <h2><span class="en">Our Mission</span><span class="bn">আমাদের লক্ষ্য</span></h2>
+  <p><span class="en">To teach morals, manners and values to children under 16 in schools, colleges and madrasas, so that they grow into better human beings.</span><span class="bn">স্কুল, কলেজ ও মাদ্রাসার ১৬ বছরের কম বয়সী শিশুদের নৈতিকতা, আদব-কায়দা ও মূল্যবোধ শেখানো, যাতে তারা আরও ভালো মানুষ হয়ে বেড়ে ওঠে।</span></p>
+</div></section>
+<section><div class="wrap">
+  <h2><span class="en">45-Minute Sessions</span><span class="bn">৪৫ মিনিটের সেশন</span></h2>
+  <p><a class="btn" href="#contact"><span class="en">All over Bangladesh</span><span class="bn">সারা বাংলাদেশ</span></a><a class="btn" href="#contact"><span class="en">Schools &amp; Colleges</span><span class="bn">স্কুল ও কলেজ</span></a><a class="btn" href="#contact"><span class="en">Under 16</span><span class="bn">১৬ বছরের কম</span></a><a class="btn" href="#contact"><span class="en">45 Minutes</span><span class="bn">৪৫ মিনিট</span></a></p>
+  <p><span class="en">Md. Liton Shikder personally visits schools and colleges all over Bangladesh to give 45-minute sessions for students under 16.</span><span class="bn">মোঃ লিটন শিকদার নিজে সারা বাংলাদেশের স্কুল ও কলেজে গিয়ে ১৬ বছরের কম বয়সী শিক্ষার্থীদের জন্য ৪৫ মিনিটের সেশন পরিচালনা করেন।</span></p>
+  <p><a class="btn" href="https://wa.me/8801728266444"><span class="en">Invite us to your institution</span><span class="bn">আপনার প্রতিষ্ঠানে সেশন আয়োজন করুন</span></a></p>
+</div></section>
+<section class="alt"><div class="wrap">
+  <h2><span class="en">Our Four Pillars</span><span class="bn">আমাদের চার ভিত্তি</span></h2>
+  <div class="grid">
+    <details><summary><span class="en">Compassion</span><span class="bn">মমতা</span></summary><p><span class="en">Understanding others’ pain and standing beside them.</span><span class="bn">অন্যের কষ্ট বোঝা ও পাশে দাঁড়ানো।</span></p></details>
+    <details><summary><span class="en">Values</span><span class="bn">মূল্যবোধ</span></summary><p><span class="en">Practising honesty, responsibility and fairness.</span><span class="bn">সততা, দায়িত্ব ও ন্যায়ের চর্চা।</span></p></details>
+    <details><summary><span class="en">Knowledge</span><span class="bn">জ্ঞান</span></summary><p><span class="en">Learning, understanding and verifying before believing.</span><span class="bn">জানা, বোঝা ও যাচাই করে বিশ্বাস করা।</span></p></details>
+    <details><summary><span class="en">Manners</span><span class="bn">আদব</span></summary><p><span class="en">Speaking with respect and behaving well.</span><span class="bn">সম্মান দিয়ে কথা বলা ও সুন্দর আচরণ।</span></p></details>
+  </div>
+</div></section>
+<section id="contact"><div class="wrap">
+  <h2><span class="en">Contact</span><span class="bn">যোগাযোগ</span></h2>
+  <a class="btn" href="tel:+8801728266444"><span class="en">Call</span><span class="bn">কল</span>: +880 1728-266444</a>
+  <a class="btn" href="https://wa.me/8801728266444">WhatsApp</a>
+  <a class="btn" href="mailto:manushp.2016@gmail.com">manushp.2016@gmail.com</a>
+  <p style="margin-top:20px"><a class="btn" href="https://www.facebook.com/manushhoup/" target="_blank" rel="noopener">Facebook</a><a class="btn" href="https://www.linkedin.com/company/manushhoup" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://www.youtube.com/@manushhoup" target="_blank" rel="noopener">YouTube</a></p>
+</div></section>
+<footer>© 2026 <span class="en">Manush Hou Prothome. All rights reserved.</span><span class="bn">মানুষ হও প্রথমে। সর্বস্বত্ব সংরক্ষিত।</span></footer>
+<script>
+const btns=document.querySelectorAll('[data-l]');
+function setLang(l){document.documentElement.lang=l;document.documentElement.dataset.lang=l;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));try{localStorage.setItem('lang',l)}catch(e){}}
+btns.forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+document.getElementById('gt').onchange=e=>{if(e.target.value)location.href='https://translate.google.com/translate?sl=en&tl='+e.target.value+'&u='+encodeURIComponent('https://manushhoup.github.io/')};
+let saved;try{saved=localStorage.getItem('lang')}catch(e){}
+setLang(saved==='bn'?'bn':'en');
+</script>
+</body>
+</html>
