@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="bn" data-lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,29 +19,39 @@ html{scroll-behavior:smooth}
 body{font:17px/1.8 'Noto Sans Bengali',sans-serif;color:#fff;background:#06184a}
 section,header{padding:40px 20px;text-align:center}
 .wrap{max-width:900px;margin:auto}
-header img{width:220px;max-width:70%;background:#fff;border-radius:20px;padding:8px}
 h1{font-size:clamp(2rem,9vw,3.2rem);line-height:1.3}
 h2{margin-bottom:20px}
 .alt{background:#0a2263}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;align-items:start}
-.btn,summary{display:inline-block;margin:6px;padding:12px 22px;border-radius:14px;background:#1746b0;border:2px solid #fff;color:#fff;font-weight:600;text-decoration:none;cursor:pointer;word-break:break-word}
+.btn,summary{display:inline-block;margin:6px;padding:12px 22px;border-radius:14px;border:1px solid #fff;background:linear-gradient(180deg,#ffffff,#dfe7f5);color:#06184a;font-weight:600;text-decoration:none;cursor:pointer;word-break:break-word;box-shadow:0 6px 0 #8fa3c9,0 10px 16px rgba(0,0,0,.45);margin-bottom:14px;transition:transform .1s,box-shadow .1s}
 .btn:hover,summary:hover{filter:brightness(.95)}
+.btn:active,summary:active{transform:translateY(5px);box-shadow:0 1px 0 #8fa3c9,0 3px 6px rgba(0,0,0,.4)}
 summary{display:block;list-style:none}
 summary::-webkit-details-marker{display:none}
 details p{padding:6px 10px}
 footer{padding:20px;text-align:center;font-size:15px;border-top:1px solid #fff}
-.btn,summary{background:linear-gradient(180deg,#ffffff,#dfe7f5);color:#06184a;border-color:#fff;border-width:1px;box-shadow:0 6px 0 #8fa3c9,0 10px 16px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.45);text-shadow:none;margin-bottom:14px;transition:transform .1s,box-shadow .1s}
-.btn:active,summary:active{transform:translateY(5px);box-shadow:0 1px 0 #8fa3c9,0 3px 6px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.3)}
 html[data-lang=en] .bn,html[data-lang=bn] .en{display:none}
 nav{text-align:center;padding:14px}
 nav select{font:inherit;padding:10px 16px;border-radius:14px;margin-top:6px;max-width:100%}
 nav .btn[aria-pressed=true]{background:#ffd54a;border-color:#ffd54a}
+.gallery{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-bottom:14px}
+.gallery a{width:270px;max-width:100%}
+.gallery img{display:block;width:100%;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.5);transition:transform .2s}
+.gallery a:hover img{transform:translateY(-6px)}
+.banner{display:block;width:100%;height:auto}
+header{padding-top:24px}
+.hero{position:relative;max-width:1600px;margin:auto}
+.motto{background:#ffd54a;color:#06184a;text-align:left;font-weight:800;font-size:clamp(1.15rem,4.5vw,1.8rem);padding:12px 16px}
+@media(min-width:700px){.hero .motto{position:absolute;top:1%;left:.5%;width:30%;border-radius:10px;padding:4px 8px;line-height:1.35;font-size:calc(min(100vw,1600px)*.02)}}
 </style>
 </head>
 <body>
+<div class="hero">
+<img class="banner" src="banner.jpg" alt="মানুষ হও প্রথমে, উপস্থাপনায় মোঃ লিটন শিকদার">
+<p class="motto"><span class="en">“Respect people for who they are, not for the work they do.”</span><span class="bn">“মানুষকে সম্মান করো, তার কর্মকে নয়।”</span></p>
+</div>
 <nav class="notranslate"><p><b>Select Language / ভাষা নির্বাচন করুন</b></p><button class="btn" data-l="en">English</button><button class="btn" data-l="bn">বাংলা</button><br><select id="gt" aria-label="Google Translate"><option value="">🌐 More languages (Google Translate)</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="zh-CN">中文</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="ms">Bahasa Melayu</option></select></nav>
 <header>
-  <img src="logo.png?v=2" alt="Manush Hou Prothome logo">
   <h1><span class="en">Manush Hou Prothome<br><small>Be Human First</small></span><span class="bn">মানুষ হও প্রথমে</span></h1>
   <p><span class="en">Raising the next generation with values, manners and compassion.</span><span class="bn">ভালো মূল্যবোধ, আদব-কায়দা ও মমতা দিয়ে গড়ে উঠুক আগামী প্রজন্ম।</span></p>
   <p><a class="btn" href="#contact"><span class="en">Contact Us</span><span class="bn">যোগাযোগ করুন</span></a></p>
@@ -65,6 +75,17 @@ nav .btn[aria-pressed=true]{background:#ffd54a;border-color:#ffd54a}
     <details><summary><span class="en">Manners</span><span class="bn">আদব</span></summary><p><span class="en">Speaking with respect and behaving well.</span><span class="bn">সম্মান দিয়ে কথা বলা ও সুন্দর আচরণ।</span></p></details>
   </div>
 </div></section>
+<section><div class="wrap">
+  <h2><span class="en">Words from the Founder</span><span class="bn">প্রতিষ্ঠাতার বাণী</span></h2>
+  <div class="gallery">
+    <a href="q1.jpg" target="_blank"><img src="q1.jpg" loading="lazy" alt="প্রতিষ্ঠাতার বাণী 1"></a>
+    <a href="q2.jpg" target="_blank"><img src="q2.jpg" loading="lazy" alt="প্রতিষ্ঠাতার বাণী 2"></a>
+    <a href="q3.jpg" target="_blank"><img src="q3.jpg" loading="lazy" alt="প্রতিষ্ঠাতার বাণী 3"></a>
+    <a href="q4.jpg" target="_blank"><img src="q4.jpg" loading="lazy" alt="প্রতিষ্ঠাতার বাণী 4"></a>
+    <a href="q5.jpg" target="_blank"><img src="q5.jpg" loading="lazy" alt="প্রতিষ্ঠাতার বাণী 5"></a>
+  </div>
+  <p><span class="en">Tap a picture to see it full size.</span><span class="bn">বড় করে দেখতে ছবিতে চাপ দিন।</span></p>
+</div></section>
 <section id="contact"><div class="wrap">
   <h2><span class="en">Contact</span><span class="bn">যোগাযোগ</span></h2>
   <a class="btn" href="tel:+8801728266444"><span class="en">Call</span><span class="bn">কল</span>: +880 1728-266444</a>
@@ -72,14 +93,14 @@ nav .btn[aria-pressed=true]{background:#ffd54a;border-color:#ffd54a}
   <a class="btn" href="mailto:manushp.2016@gmail.com">manushp.2016@gmail.com</a>
   <p style="margin-top:20px"><a class="btn" href="https://www.facebook.com/manushhoup/" target="_blank" rel="noopener">Facebook</a><a class="btn" href="https://www.linkedin.com/company/manushhoup" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://www.youtube.com/@manushhoup" target="_blank" rel="noopener">YouTube</a></p>
 </div></section>
-<footer>© 2026 <span class="en">Manush Hou Prothome. All rights reserved.</span><span class="bn">মানুষ হও প্রথমে। সর্বস্বত্ব সংরক্ষিত।</span></footer>
+<footer>© 2026 <span class="en">Manush Hou Prothome. All rights reserved.</span><span class="bn">মানুষ হও প্রথমে। সর্বস্বত্ব সংরক্ষিত।</span><br>Designed by <a href="https://facebook.com/nawvo" target="_blank" rel="noopener" style="color:#fff;font-weight:800">Md. Liton Shikder</a></footer>
 <script>
 const btns=document.querySelectorAll('[data-l]');
-function setLang(l){document.documentElement.lang=l;document.documentElement.dataset.lang=l;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));try{localStorage.setItem('lang',l)}catch(e){}}
+function setLang(l){document.documentElement.lang=l;document.documentElement.dataset.lang=l;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));try{localStorage.setItem('lang2',l)}catch(e){}}
 btns.forEach(b=>b.onclick=()=>setLang(b.dataset.l));
-document.getElementById('gt').onchange=e=>{if(e.target.value)location.href='https://translate.google.com/translate?sl=en&tl='+e.target.value+'&u='+encodeURIComponent('https://manushhoup.github.io/')};
-let saved;try{saved=localStorage.getItem('lang')}catch(e){}
-setLang(saved==='bn'?'bn':'en');
+document.getElementById('gt').onchange=e=>{if(e.target.value)location.href='https://translate.google.com/translate?sl=auto&tl='+e.target.value+'&u='+encodeURIComponent('https://manushhoup.github.io/')};
+let saved;try{saved=localStorage.getItem('lang2')}catch(e){}
+setLang(saved==='en'?'en':'bn');
 </script>
 </body>
 </html>
