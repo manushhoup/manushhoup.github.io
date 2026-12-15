@@ -61,11 +61,15 @@ section.alt{max-width:1100px;width:calc(100% - 24px);margin:0 auto 34px;border-r
 .list{max-width:700px;margin:0 auto;text-align:left;padding-left:22px}
 .list li{margin-bottom:10px}
 .wrap p{margin-bottom:12px}
+.menu .btn.hl{background:linear-gradient(180deg,#faf3e0,#e8d5b0);color:#06184a;border:2px solid #fff;font-weight:800;font-size:17px;box-shadow:0 6px 0 #b89b6a,0 0 18px rgba(245,222,179,.8)}
+.price{max-width:360px;margin:0 auto 18px;padding:18px;border-radius:18px;background:linear-gradient(180deg,#faf3e0,#e8d5b0);color:#06184a;box-shadow:0 8px 0 #b89b6a,0 14px 22px rgba(0,0,0,.45);font-weight:600}
+.price p{margin:0}
+.price .now{font-size:2.3rem;font-weight:800}
 </style>
 </head>
 <body>
 <nav class="notranslate"><p><b>Select Language / ভাষা নির্বাচন করুন</b></p><button class="btn" data-l="en">English</button><button class="btn" data-l="bn">বাংলা</button><br><select id="gt" aria-label="Google Translate"><option value="">🌐 More languages (Google Translate)</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="zh-CN">中文</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="ms">Bahasa Melayu</option></select></nav>
-<div class="menu"><a class="btn" href="#home"><span class="en">Home</span><span class="bn">হোম</span></a><a class="btn" href="#about"><span class="en">About</span><span class="bn">আমাদের সম্পর্কে</span></a><a class="btn" href="#services"><span class="en">Services</span><span class="bn">সেবা</span></a><a class="btn" href="#why"><span class="en">Why MHP</span><span class="bn">কেন MHP</span></a><a class="btn" href="#contact"><span class="en">Contact</span><span class="bn">যোগাযোগ</span></a><a class="btn" href="#terms"><span class="en">Terms &amp; Conditions</span><span class="bn">শর্তাবলি</span></a><a class="btn" href="#privacy"><span class="en">Privacy Policy</span><span class="bn">গোপনীয়তা নীতি</span></a></div>
+<div class="menu"><a class="btn hl" href="#booking"><span class="en">Booking</span><span class="bn">বুকিং</span></a><a class="btn" href="#home"><span class="en">Home</span><span class="bn">হোম</span></a><a class="btn" href="#about"><span class="en">About</span><span class="bn">আমাদের সম্পর্কে</span></a><a class="btn" href="#services"><span class="en">Services</span><span class="bn">সেবা</span></a><a class="btn" href="#why"><span class="en">Why MHP</span><span class="bn">কেন MHP</span></a><a class="btn" href="#contact"><span class="en">Contact</span><span class="bn">যোগাযোগ</span></a><a class="btn" href="#terms"><span class="en">Terms &amp; Conditions</span><span class="bn">শর্তাবলি</span></a><a class="btn" href="#privacy"><span class="en">Privacy Policy</span><span class="bn">গোপনীয়তা নীতি</span></a></div>
 
 <header id="home">
   <h1><span class="en">Manush Hou Prothome<br><small>Be Human First</small></span><span class="bn">মানুষ হও প্রথমে</span></h1>
@@ -123,6 +127,18 @@ section.alt{max-width:1100px;width:calc(100% - 24px);margin:0 auto 34px;border-r
   </div>
   <p><span class="en">Tap a picture to see it full size.</span><span class="bn">বড় করে দেখতে ছবিতে চাপ দিন।</span></p>
 </div></section>
+<section id="fee"><div class="wrap">
+  <h2 class="tag"><span class="en">Session Fee</span><span class="bn">সেশন ফি</span></h2>
+  <p><strong>📽️ <span class="en">The session is conducted using a projector.</span><span class="bn">প্রজেক্টরের মাধ্যমে সেশন পরিচালনা করা হবে।</span></strong></p>
+  <div class="price">
+    <p><span class="en">45-minute session</span><span class="bn">৪৫ মিনিটের সেশন</span></p>
+    <p><del><span class="en">Regular BDT 15,000</span><span class="bn">নিয়মিত ফি ১৫,০০০ টাকা</span></del></p>
+    <p class="now"><span class="en">BDT 10,500</span><span class="bn">১০,৫০০ টাকা</span></p>
+    <p><span class="en">Discounted price (30% off)</span><span class="bn">ছাড়ের পর (৩০% ছাড়)</span></p>
+  </div>
+  <p><span class="en">Outside Dhaka: the institution must also provide train, bus or air fare, and lunch.</span><span class="bn">ঢাকার বাইরে হলে: ট্রেন, বাস বা বিমান ভাড়া এবং দুপুরের খাবার অবশ্যই প্রতিষ্ঠান প্রদান করবে।</span></p>
+  <p><a class="btn" href="#booking"><span class="en">Book Now</span><span class="bn">এখনই বুকিং করুন</span></a></p>
+</div></section>
 <section id="booking"><div class="wrap">
   <h2 class="tag"><span class="en">Book a Session</span><span class="bn">সেশন বুক করুন</span></h2>
   <form id="bk">
@@ -147,6 +163,8 @@ section.alt{max-width:1100px;width:calc(100% - 24px);margin:0 auto 34px;border-r
 <section id="terms" class="alt"><div class="wrap">
   <h2 class="tag"><span class="en">Terms &amp; Conditions</span><span class="bn">শর্তাবলি</span></h2>
   <ul class="list">
+    <li><span class="en">The session is conducted using a projector.</span><span class="bn">প্রজেক্টরের মাধ্যমে সেশন পরিচালনা করা হবে।</span></li>
+    <li><span class="en">The session fee is BDT 10,500 (regular BDT 15,000). Outside Dhaka, travel fare and lunch are provided by the institution.</span><span class="bn">সেশন ফি ১০,৫০০ টাকা (নিয়মিত ১৫,০০০ টাকা)। ঢাকার বাইরে হলে যাতায়াত ভাড়া ও দুপুরের খাবার প্রতিষ্ঠান প্রদান করবে।</span></li>
     <li><span class="en">A booking request is confirmed only after our reply.</span><span class="bn">আমাদের উত্তর পাওয়ার পরই বুকিং নিশ্চিত হবে।</span></li>
     <li><span class="en">Date and time are fixed by mutual agreement and may change for unavoidable reasons, with notice.</span><span class="bn">তারিখ ও সময় দুই পক্ষের সম্মতিতে ঠিক হবে। অনিবার্য কারণে আগে জানিয়ে পরিবর্তন হতে পারে।</span></li>
     <li><span class="en">The institution provides the venue, and its teachers stay present during the session.</span><span class="bn">প্রতিষ্ঠান সেশনের স্থান দেবে এবং সেশন চলাকালে শিক্ষকরা উপস্থিত থাকবেন।</span></li>
