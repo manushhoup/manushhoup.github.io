@@ -65,9 +65,18 @@ section.alt{max-width:1100px;width:calc(100% - 24px);margin:0 auto 34px;border-r
 .price{max-width:360px;margin:0 auto 18px;padding:18px;border-radius:18px;background:linear-gradient(180deg,#faf3e0,#e8d5b0);color:#06184a;box-shadow:0 8px 0 #b89b6a,0 14px 22px rgba(0,0,0,.45);font-weight:600}
 .price p{margin:0}
 .price .now{font-size:2.3rem;font-weight:800}
+.slider{position:relative;width:378px;max-width:100%;aspect-ratio:1/1;margin:0 auto 14px;padding:10px;border-radius:18px;background:linear-gradient(180deg,#ffffff,#dfe7f5);box-shadow:0 8px 0 #8fa3c9,0 14px 22px rgba(0,0,0,.45)}
+.slider a{display:block;width:100%;height:100%}
+.slider img{display:block;width:100%;height:100%;object-fit:contain;border-radius:12px;background:#fff}
+.nv{position:absolute;top:50%;left:2px;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid #06184a;background:rgba(255,255,255,.9);color:#06184a;font-size:22px;line-height:1;cursor:pointer}
+.nv.r{left:auto;right:2px}
+.cap{font-weight:600}
+.pslide{max-width:1100px;width:calc(100% - 24px);margin:12px auto 0;padding:8px;border-radius:18px;background:linear-gradient(180deg,#ffffff,#dfe7f5);box-shadow:0 8px 0 #8fa3c9,0 14px 22px rgba(0,0,0,.45)}
+.pslide img{display:block;width:100%;height:auto;border-radius:12px}
 </style>
 </head>
 <body>
+<div class="pslide"><img id="psi" src="values.png" alt="মানুষ হও প্রথমে: Values, Manners, Empathy Skill"></div>
 <nav class="notranslate"><p><b>Select Language / ভাষা নির্বাচন করুন</b></p><button class="btn" data-l="en">English</button><button class="btn" data-l="bn">বাংলা</button><br><select id="gt" aria-label="Google Translate"><option value="">🌐 More languages (Google Translate)</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="zh-CN">中文</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="ms">Bahasa Melayu</option></select></nav>
 <div class="menu"><a class="btn hl" href="#booking"><span class="en">Booking</span><span class="bn">বুকিং</span></a><a class="btn" href="#home"><span class="en">Home</span><span class="bn">হোম</span></a><a class="btn" href="#about"><span class="en">About</span><span class="bn">আমাদের সম্পর্কে</span></a><a class="btn" href="#services"><span class="en">Services</span><span class="bn">সেবা</span></a><a class="btn" href="#why"><span class="en">Why MHP</span><span class="bn">কেন MHP</span></a><a class="btn" href="#contact"><span class="en">Contact</span><span class="bn">যোগাযোগ</span></a><a class="btn" href="#terms"><span class="en">Terms &amp; Conditions</span><span class="bn">শর্তাবলি</span></a><a class="btn" href="#privacy"><span class="en">Privacy Policy</span><span class="bn">গোপনীয়তা নীতি</span></a></div>
 
@@ -118,14 +127,13 @@ section.alt{max-width:1100px;width:calc(100% - 24px);margin:0 auto 34px;border-r
 </div></section>
 <section><div class="wrap">
   <h2><span class="en">Words from the Founder</span><span class="bn">প্রতিষ্ঠাতার বাণী</span></h2>
-  <div class="gallery">
-    <a href="q1.jpg" target="_blank"><img src="q1.jpg" loading="lazy" alt="প্রতিষ্ঠাতার বাণী 1"></a>
-    <a href="q2.jpg" target="_blank"><img src="q2.jpg" loading="lazy" alt="প্রতিষ্ঠাতার বাণী 2"></a>
-    <a href="q3.jpg" target="_blank"><img src="q3.jpg" loading="lazy" alt="প্রতিষ্ঠাতার বাণী 3"></a>
-    <a href="q4.jpg" target="_blank"><img src="q4.jpg" loading="lazy" alt="প্রতিষ্ঠাতার বাণী 4"></a>
-    <a href="q5.jpg" target="_blank"><img src="q5.jpg" loading="lazy" alt="প্রতিষ্ঠাতার বাণী 5"></a>
+  <div class="slider">
+    <a href="q1.jpg" target="_blank" id="sla"><img id="sli" src="q1.jpg" alt="প্রতিষ্ঠাতার বাণী"></a>
+    <button type="button" class="nv" id="slp" aria-label="Previous">&#8249;</button>
+    <button type="button" class="nv r" id="sln" aria-label="Next">&#8250;</button>
   </div>
-  <p><span class="en">Tap a picture to see it full size.</span><span class="bn">বড় করে দেখতে ছবিতে চাপ দিন।</span></p>
+  <p class="cap"><span class="en">Md. Liton Shikder, Founder &amp; Inspirational Speaker</span><span class="bn">মোঃ লিটন শিকদার, প্রতিষ্ঠাতা ও অনুপ্রেরণামূলক বক্তা</span></p>
+  <p><span class="en">Pictures change every 4 seconds. Tap a picture to see it full size.</span><span class="bn">প্রতি ৪ সেকেন্ডে ছবি বদলায়। বড় করে দেখতে ছবিতে চাপ দিন।</span></p>
 </div></section>
 <section id="fee"><div class="wrap">
   <h2 class="tag"><span class="en">Session Fee</span><span class="bn">সেশন ফি</span></h2>
@@ -190,6 +198,13 @@ document.getElementById('gt').onchange=e=>{if(e.target.value)location.href='http
 document.getElementById('bk').onsubmit=e=>{e.preventDefault();const v=i=>document.getElementById(i).value;
 const msg=['সেশন বুকিং অনুরোধ','প্রতিষ্ঠান: '+v('bn1'),'ঠিকানা: '+v('bn2'),'তারিখ: '+v('bn3'),'শিক্ষার্থী: '+v('bn4'),'যোগাযোগকারী: '+v('bn5'),'মোবাইল: '+v('bn6')].join('\n');
 location.href=e.submitter&&e.submitter.value==='mail'?'mailto:manushp.2016@gmail.com?subject='+encodeURIComponent('সেশন বুকিং: '+v('bn1'))+'&body='+encodeURIComponent(msg):'https://wa.me/8801728266444?text='+encodeURIComponent(msg)};
+const sl=['q1.jpg','q2.jpg','q3.jpg','q4.jpg','q5.jpg'];let si=0,st;
+function show(i){si=(i+sl.length)%sl.length;document.getElementById('sli').src=sl[si];document.getElementById('sla').href=sl[si]}
+function run(){clearInterval(st);st=setInterval(()=>show(si+1),4000)}
+document.getElementById('slp').onclick=()=>{show(si-1);run()};
+document.getElementById('sln').onclick=()=>{show(si+1);run()};
+run();
+const ps=['values.png','manners.png','empathy.png'];let pi=0;setInterval(()=>{pi=(pi+1)%ps.length;document.getElementById('psi').src=ps[pi]},4000);
 let saved;try{saved=localStorage.getItem('lang2')}catch(e){}
 setLang(saved==='en'?'en':'bn');
 </script>
