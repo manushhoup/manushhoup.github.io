@@ -40,8 +40,7 @@ section{padding:84px 0}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.05rem var(--serif);color:var(--ink);margin-right:auto}
 .brand img{width:46px;height:46px;border-radius:12px;object-fit:contain;background:#fff;padding:2px}
 .hl{width:96px;height:96px;border-radius:24px;background:#fff;padding:6px;object-fit:contain;margin-bottom:22px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
-.hb{margin:26px 0 20px;max-width:620px}.ls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 16px;border:1px solid rgba(255,255,255,.25);border-radius:16px;background:rgba(255,255,255,.08);max-width:620px;font-size:.95rem}.ls span{display:flex;gap:8px}.ls button{border:1.5px solid #fff;background:transparent;color:#fff;padding:6px 16px;border-radius:999px;font:600 .9rem var(--sans);cursor:pointer}html[data-lang=en] .ls [data-l=en],html[data-lang=bn] .ls [data-l=bn]{background:var(--gold);border-color:var(--gold);color:#1b1500}
-.bsec{display:none}.frame{background:#fff;padding:10px;border-radius:24px;box-shadow:0 18px 44px rgba(14,59,46,.14);border:1px solid var(--line)}.frame img{width:100%;border-radius:16px}
+.pre{padding:24px 0 34px}.ls2{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;margin-bottom:20px;background:var(--card);border:1px solid var(--line);border-radius:16px}.ls2 b{color:var(--ink)}.ls2 span{display:flex;gap:8px}.ls2 button{border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:7px 18px;border-radius:999px;font:600 .92rem var(--sans);cursor:pointer}html[data-lang=en] .ls2 [data-l=en],html[data-lang=bn] .ls2 [data-l=bn]{background:var(--ink);color:#fff}.frame{background:#fff;padding:10px;border-radius:24px;box-shadow:0 18px 44px rgba(14,59,46,.14);border:1px solid var(--line)}.frame img{width:100%;border-radius:16px}
 .links{display:flex;gap:4px}
 .links a{padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:500;font-size:.95rem}
 .links a:hover{background:#ebe4d2}
@@ -134,12 +133,15 @@ footer a{color:var(--gold);font-weight:600}
  <button class="burger" id="bg" aria-label="Menu">☰</button>
 </div></div>
 
+<div class="w pre">
+ <div class="ls2 notranslate"><b>Select Language / ভাষা নির্বাচন করুন</b><span><button data-l="bn">বাংলা</button><button data-l="en">English</button></span></div>
+ <div class="frame"><img src="banner.jpg" alt="মানুষ হও প্রথমে, উপস্থাপনায় মোঃ লিটন শিকদার" onerror="this.closest('.pre').querySelector('.frame').remove()"></div>
+</div>
+
 <header class="hero" id="home"><div class="w hg">
  <div>
   <img class="hl" src="logo.png?v=2" alt="মানুষ হও প্রথমে লোগো" onerror="this.remove()">
   <h1><span class="bn">মানুষ হও প্রথমে</span><span class="en">Manush Hou Prothome<small>Be Human First</small></span></h1>
-  <div class="frame hb"><img src="banner.jpg" alt="মানুষ হও প্রথমে, উপস্থাপনায় মোঃ লিটন শিকদার" onerror="this.parentNode.remove()"></div>
-  <div class="ls notranslate"><b>Select Language / ভাষা নির্বাচন করুন</b><span><button data-l="en">English</button><button data-l="bn">বাংলা</button></span></div>
   <p class="s"><span class="en">Raising the next generation with values, manners and compassion.</span><span class="bn">ভালো মূল্যবোধ, আদব-কায়দা ও মমতা দিয়ে গড়ে উঠুক আগামী প্রজন্ম।</span></p>
   <a class="btn p" href="#booking"><span class="en">Invite us to your school</span><span class="bn">আপনার প্রতিষ্ঠানে আমন্ত্রণ জানান</span></a>
   <a class="btn" href="#contact"><span class="en">Contact Us</span><span class="bn">যোগাযোগ</span></a>
