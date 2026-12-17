@@ -86,6 +86,7 @@ html[data-lang=en] .lang [data-l=en],html[data-lang=bn] .lang [data-l=bn]{backgr
 .nv{position:absolute;top:50%;left:-14px;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:1.6rem;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 .nv.r{left:auto;right:-14px}
 .dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
+#pd i{background:rgba(255,255,255,.35)}#pd i.on{background:var(--gold)}
 .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--ink);width:22px;border-radius:6px;transition:.3s}
 .cap{text-align:center;margin-top:14px;color:var(--mut)}
 /* price */
@@ -147,7 +148,7 @@ footer a{color:var(--gold);font-weight:600}
   <a class="btn" href="#contact"><span class="en">Contact Us</span><span class="bn">যোগাযোগ</span></a>
   <p class="motto"><span class="en">“Respect people for who they are, not for the work they do.”</span><span class="bn">“মানুষকে সম্মান করো, তার কর্মকে নয়।”</span></p>
  </div>
- <div class="shot"><img src="values.png" alt="মানুষ হও প্রথমে: Values, Manners, Empathy Skill" onerror="this.parentNode.remove()"></div>
+ <div><div class="shot"><img id="ps" src="values.png" alt="মানুষ হও প্রথমে: Values, Manners, Empathy Skill"></div><div class="dots" id="pd"></div></div>
 </div></header>
 
 <div class="w stats rv"><div class="sg">
@@ -286,6 +287,15 @@ var n=1,found=[];
 function fin(){imgs=found;build()}
 $('#sp').onclick=function(){show(i-1);start()};$('#sn').onclick=function(){show(i+1);start()};
 si.onclick=function(){window.open(imgs[i],'_blank')};
+/* pillars banner slideshow: values / manners / empathy */
+(function(){var L=['values.png','manners.png','empathy.png'],ok=[],k=0,im=$('#ps'),pd=$('#pd'),t,left=L.length;
+function go(n){k=(n+ok.length)%ok.length;im.src=ok[k];[].forEach.call(pd.children,function(d,j){d.className=j===k?'on':''})}
+function run(){if(!ok.length){im.parentNode.parentNode.remove();return}
+ ok.sort(function(a,b){return L.indexOf(a)-L.indexOf(b)});
+ pd.innerHTML=ok.map(function(){return'<i></i>'}).join('');go(0);
+ if(ok.length>1)t=setInterval(function(){go(k+1)},4000)}
+L.forEach(function(u){var x=new Image();x.onload=function(){ok.push(u);if(!--left)run()};x.onerror=function(){if(!--left)run()};x.src=u});
+im.onclick=function(){window.open(ok[k],'_blank')}})();
 /* booking */
 $('#bk').addEventListener('submit',function(e){e.preventDefault();
  var v=function(id){return $('#'+id).value.trim()};
