@@ -12,319 +12,933 @@
 <meta property="og:url" content="https://manushhoup.github.io">
 <meta property="og:type" content="website">
 <link rel="icon" href="logo.png?v=2">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  /* শুধু নতুন ৩টি পরিবর্তনের জন্য মিনিমাল CSS (আগের ডিজাইন অপরিবর্তিত) */
-
-  /* 1. 4-Dot Corner Menu (Booking বাটন মেনুতে রেখে বাকিগুলো এখানে) */
-  .corner-4dot-wrap {
-    position: fixed;
-    top: 14px;
-    right: 14px;
-    z-index: 1002;
+  :root {
+    --primary: #0b3558;
+    --primary-light: #155182;
+    --accent: #d97706;
+    --accent-hover: #b45309;
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: rgba(15, 23, 42, 0.1);
+    --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    --radius: 16px;
   }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Language Toggle */
+  html[data-lang="bn"] .en { display: none !important; }
+  html[data-lang="en"] .bn { display: none !important; }
+
+  /* Sticky Top Navbar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 1.15rem;
+  }
+  .brand img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+  }
+
+  /* Highlighted Booking Button */
+  .btn-booking {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(217, 119, 6, 0.3);
+    transition: background 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-booking:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+  }
+
+  /* 4-Dot Menu Button & Popover */
   .four-dot-btn {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    border: 1px solid rgba(0, 0, 0, 0.12);
-    background: #ffffff;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
     cursor: pointer;
     display: grid;
     grid-template-columns: repeat(2, 6px);
     gap: 5px;
     align-content: center;
     justify-content: center;
-    padding: 0;
+    transition: all 0.2s ease;
+  }
+  .four-dot-btn:hover {
+    background: #e2e8f0;
+    border-color: var(--primary);
   }
   .four-dot-btn span {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #111827;
+    background: var(--primary);
     display: block;
   }
   .four-dot-menu {
     position: absolute;
-    top: 48px;
+    top: 52px;
     right: 0;
-    min-width: 210px;
-    background: #ffffff;
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    border-radius: 12px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    width: 220px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
     padding: 8px;
     display: none;
     flex-direction: column;
-    gap: 4px;
+    gap: 2px;
   }
   .four-dot-menu.open {
     display: flex;
+    animation: fadeDown 0.18s ease-out;
   }
-  .four-dot-menu a.btn {
-    display: block;
-    text-align: left;
-    margin: 0;
-    width: 100%;
-    box-sizing: border-box;
+  .four-dot-menu a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 12px;
+    border-radius: 9px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .four-dot-menu a:hover {
+    background: #eff6ff;
+    color: var(--primary);
   }
 
-  /* 2. উপরের ব্যানারের প্রফেশনাল সাইড বর্ডার */
-  .frame {
-    border: none !important;
-    padding: 8px !important;
-    background: #ffffff;
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 16px 40px;
+  }
+
+  /* Language Bar */
+  .lang-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 14px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
+    padding: 12px 18px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
   }
-  .hero {
-    border: 1px solid rgba(0, 0, 0, 0.08) !important;
-    border-radius: 10px;
-    overflow: hidden;
+  .lang-bar b {
+    font-size: 14px;
+    color: var(--primary);
+  }
+  .lang-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .lang-btn {
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .lang-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  #gt {
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    font-size: 13px;
+    color: var(--text);
+    cursor: pointer;
   }
 
-  /* 3. ব্যানার বাম থেকে ডানে (Left-to-Right) স্লাইড */
-  .pslide {
+  /* Hero Title Card */
+  header#home {
+    text-align: center;
+    background: linear-gradient(135deg, #0b3558 0%, #155182 100%);
+    color: #ffffff;
+    border-radius: var(--radius);
+    padding: 36px 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  header#home h1 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 10px;
+  }
+  header#home h1 small {
+    display: block;
+    font-size: 0.5em;
+    font-weight: 600;
+    opacity: 0.9;
+    margin-top: 4px;
+  }
+  header#home p {
+    max-width: 680px;
+    margin: 0 auto 20px;
+    font-size: 1.05rem;
+    opacity: 0.94;
+  }
+
+  /* Full-View Banner Card (Left-to-Right Sliding, NO CROPPING) */
+  .banner-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  .ltr-stage {
     position: relative;
+    width: 100%;
     overflow: hidden;
     border-radius: 12px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: #0f172a;
   }
-  .ltr-banner-stage {
-    position: relative;
-    overflow: hidden;
+  .ltr-slide {
     width: 100%;
-  }
-  .ltr-banner-stage .ltr-slide {
-    width: 100%;
-    display: block;
     position: absolute;
     top: 0;
     left: 0;
     opacity: 0;
     transform: translateX(-100%);
-    transition: transform 0.65s ease-in-out, opacity 0.45s ease;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
     pointer-events: none;
   }
-  .ltr-banner-stage .ltr-slide.active {
+  .ltr-slide.active {
     position: relative;
     opacity: 1;
     transform: translateX(0);
     pointer-events: auto;
     z-index: 2;
   }
-  .ltr-banner-stage .ltr-slide.exit-right {
+  .ltr-slide.exit-right {
     position: absolute;
     opacity: 0;
     transform: translateX(100%);
     z-index: 1;
   }
+  .ltr-slide img {
+    width: 100%;
+    height: auto;
+    max-height: 75vh;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    background: #f8fafc;
+  }
+  .motto-box {
+    margin-top: 12px;
+    padding: 14px 18px;
+    background: #f8fafc;
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--primary);
+  }
+
+  /* Sections */
+  section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px 26px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+  }
+  section.alt {
+    background: #fcfdff;
+  }
+  h2 {
+    font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+    color: var(--primary);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e2e8f0;
+  }
+  section p {
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    margin: 4px 6px 4px 0;
+    transition: background 0.2s ease, transform 0.2s ease;
+    font-family: inherit;
+  }
+  .btn:hover {
+    background: var(--primary-light);
+    transform: translateY(-1px);
+  }
+  .btn.accent {
+    background: var(--accent);
+  }
+  .btn.accent:hover {
+    background: var(--accent-hover);
+  }
+  .btn.light {
+    background: #ffffff;
+    color: var(--primary);
+  }
+  .btn.light:hover {
+    background: #e2e8f0;
+  }
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  /* Five Pillars Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+  details {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    transition: border-color 0.2s ease;
+  }
+  details[open] {
+    border-color: var(--primary);
+    background: #f0f7ff;
+  }
+  summary {
+    font-weight: 700;
+    color: var(--primary);
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  details p {
+    margin-top: 8px;
+    margin-bottom: 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  /* Lists */
+  .list {
+    padding-left: 22px;
+    margin-top: 8px;
+  }
+  .list li {
+    margin-bottom: 10px;
+  }
+
+  /* Full-View Founder Quote Photo Slider */
+  .founder-stage {
+    position: relative;
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto 14px;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  }
+  .founder-slide {
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transform: translateX(-100%);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    pointer-events: none;
+  }
+  .founder-slide.active {
+    position: relative;
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+    z-index: 2;
+  }
+  .founder-slide.exit-right {
+    position: absolute;
+    opacity: 0;
+    transform: translateX(100%);
+    z-index: 1;
+  }
+  .founder-slide a {
+    display: block;
+    width: 100%;
+  }
+  .founder-slide img {
+    width: 100%;
+    height: auto;
+    max-height: 75vh;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    background: #ffffff;
+  }
+  .slider-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .nv-btn {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--primary);
+    font-weight: 700;
+    padding: 8px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s ease;
+  }
+  .nv-btn:hover {
+    background: #e2e8f0;
+  }
+  .cap {
+    text-align: center;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .slider-note {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Pricing Box */
+  .price-box {
+    background: linear-gradient(135deg, #f0f7ff 0%, #e0f2fe 100%);
+    border: 1px solid #bae6fd;
+    border-radius: 14px;
+    padding: 22px;
+    margin: 16px 0;
+    text-align: center;
+  }
+  .price-box .now {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 6px 0;
+  }
+
+  /* Booking Form */
+  form#bk {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin: 14px 0 16px;
+  }
+  form#bk label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--primary);
+  }
+  form#bk input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  form#bk input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(11, 53, 88, 0.12);
+  }
+  .form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--primary);
+    color: #e2e8f0;
+    text-align: center;
+    padding: 24px 18px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  footer a {
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px dotted rgba(255, 255, 255, 0.6);
+  }
+
+  @media (max-width: 600px) {
+    .brand span { font-size: 0.98rem; }
+    section { padding: 22px 16px; }
+    header#home { padding: 28px 16px; }
+  }
 </style>
 </head>
 <body>
 
-<!-- Booking বাটন বাদে বাকি সব বাটন কর্নারে ৪-ডট মেনুতে -->
-<div class="corner-4dot-wrap notranslate">
-  <button type="button" class="four-dot-btn" id="fourDotBtn" aria-label="Menu" aria-expanded="false" aria-controls="fourDotMenu">
-    <span></span><span></span><span></span><span></span>
-  </button>
-  <div class="four-dot-menu" id="fourDotMenu">
-    <a class="btn" href="#home"><span class="en">Home</span><span class="bn">হোম</span></a>
-    <a class="btn" href="#about"><span class="en">About</span><span class="bn">আমাদের সম্পর্কে</span></a>
-    <a class="btn" href="#services"><span class="en">Services</span><span class="bn">সেবা</span></a>
-    <a class="btn" href="#why"><span class="en">Why MHP</span><span class="bn">কেন MHP</span></a>
-    <a class="btn" href="#contact"><span class="en">Contact</span><span class="bn">যোগাযোগ</span></a>
-    <a class="btn" href="#terms"><span class="en">Terms &amp; Conditions</span><span class="bn">শর্তাবলি</span></a>
-    <a class="btn" href="#privacy"><span class="en">Privacy Policy</span><span class="bn">গোপনীয়তা নীতি</span></a>
+<!-- Top Navigation Bar: Logo + Booking Button + 4-Dot Corner Menu -->
+<div class="topbar notranslate">
+  <div class="topbar-inner">
+    <a class="brand" href="#home">
+      <img src="logo.png?v=2" alt="Manush Hou Prothome Logo">
+      <span><span class="bn">মানুষ হও প্রথমে</span><span class="en">Manush Hou Prothome</span></span>
+    </a>
+    <div class="topbar-actions">
+      <a class="btn-booking" href="#booking"><span class="bn">বুকিং</span><span class="en">Booking</span></a>
+      <button type="button" class="four-dot-btn" id="fourDotBtn" aria-label="Menu" aria-expanded="false" aria-controls="fourDotMenu">
+        <span></span><span></span><span></span><span></span>
+      </button>
+      <nav class="four-dot-menu" id="fourDotMenu" aria-label="Navigation">
+        <a href="#home"><span class="en">Home</span><span class="bn">হোম</span></a>
+        <a href="#about"><span class="en">About</span><span class="bn">আমাদের সম্পর্কে</span></a>
+        <a href="#services"><span class="en">Services</span><span class="bn">সেবা</span></a>
+        <a href="#why"><span class="en">Why MHP</span><span class="bn">কেন MHP</span></a>
+        <a href="#contact"><span class="en">Contact</span><span class="bn">যোগাযোগ</span></a>
+        <a href="#terms"><span class="en">Terms &amp; Conditions</span><span class="bn">শর্তাবলি</span></a>
+        <a href="#privacy"><span class="en">Privacy Policy</span><span class="bn">গোপনীয়তা নীতি</span></a>
+      </nav>
+    </div>
   </div>
 </div>
 
-<!-- উপরের ব্যানার (বাম থেকে ডানে স্লাইড হবে) -->
-<div class="pslide">
-  <div class="ltr-banner-stage" id="topBannerLtr">
-    <img class="ltr-slide active" src="values.png" alt="মানুষ হও প্রথমে: Values, Manners, Empathy Skill">
-    <img class="ltr-slide" src="banner.jpg" alt="মানুষ হও প্রথমে, উপস্থাপনায় মোঃ লিটন শিকদার">
+<div class="container">
+
+  <!-- Language Switcher -->
+  <div class="lang-bar notranslate">
+    <b>Select Language / ভাষা নির্বাচন করুন</b>
+    <div class="lang-controls">
+      <button type="button" class="lang-btn active" data-l="bn">বাংলা</button>
+      <button type="button" class="lang-btn" data-l="en">English</button>
+      <select id="gt" aria-label="Google Translate">
+        <option value="">🌐 More languages (Google Translate)</option>
+        <option value="ar">العربية</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ur">اردو</option>
+        <option value="zh-CN">中文</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="ru">Русский</option>
+        <option value="ja">日本語</option>
+        <option value="ms">Bahasa Melayu</option>
+      </select>
+    </div>
   </div>
+
+  <!-- Hero Section -->
+  <header id="home">
+    <h1><span class="en">Manush Hou Prothome<small>Be Human First</small></span><span class="bn">মানুষ হও প্রথমে</span></h1>
+    <p><span class="en">Raising the next generation with values, manners and compassion.</span><span class="bn">ভালো মূল্যবোধ, আদব-কায়দা ও মমতা দিয়ে গড়ে উঠুক আগামী প্রজন্ম।</span></p>
+    <a class="btn light" href="#contact"><span class="en">Contact Us</span><span class="bn">যোগাযোগ করুন</span></a>
+  </header>
+
+  <!-- Full-View Banner Slider (Left-to-Right Motion, No Cropping) -->
+  <div class="banner-card">
+    <div class="ltr-stage" id="topBannerStage">
+      <div class="ltr-slide active">
+        <img src="banner.jpg" alt="মানুষ হও প্রথমে, উপস্থাপনায় মোঃ লিটন শিকদার">
+      </div>
+      <div class="ltr-slide">
+        <img src="values.png" alt="মানুষ হও প্রথমে: Values, Manners, Empathy Skill">
+      </div>
+    </div>
+    <div class="motto-box">
+      <span class="en">“Respect people for who they are, not for the work they do.”</span>
+      <span class="bn">“মানুষকে সম্মান করো, তার কর্মকে নয়।”</span>
+    </div>
+  </div>
+
+  <!-- About Us -->
+  <section id="about" class="alt">
+    <h2><span class="en">About Us</span><span class="bn">আমাদের সম্পর্কে</span></h2>
+    <p><span class="en">Manush Hou Prothome (Be Human First) is a values-education initiative. We believe that before becoming a doctor, engineer or scientist, a child should grow up to be a good human being.</span><span class="bn">“মানুষ হও প্রথমে” মূল্যবোধ শিক্ষার একটি উদ্যোগ। আমরা বিশ্বাস করি, ডাক্তার, ইঞ্জিনিয়ার বা বিজ্ঞানী হওয়ার আগে একটি শিশুর ভালো মানুষ হয়ে ওঠা জরুরি।</span></p>
+    <p><span class="en">Founder: Md. Liton Shikder, inspirational speaker, MSS in Social Welfare (University of Dhaka) and Certified QMS Auditor.</span><span class="bn">প্রতিষ্ঠাতা: মোঃ লিটন শিকদার, অনুপ্রেরণামূলক বক্তা, সমাজকল্যাণে এমএসএস (ঢাকা বিশ্ববিদ্যালয়) ও সার্টিফায়েড QMS অডিটর।</span></p>
+  </section>
+
+  <!-- Our Mission -->
+  <section class="alt">
+    <h2><span class="en">Our Mission</span><span class="bn">আমাদের লক্ষ্য</span></h2>
+    <p><span class="en">To teach morals, manners and values to children under 16 in schools, colleges and madrasas, so that they grow into better human beings.</span><span class="bn">স্কুল, কলেজ ও মাদ্রাসার ১৬ বছরের কম বয়সী শিশুদের নৈতিকতা, আদব-কায়দা ও মূল্যবোধ শেখানো, যাতে তারা আরও ভালো মানুষ হয়ে বেড়ে ওঠে।</span></p>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <h2><span class="en">45-Minute Sessions</span><span class="bn">৪৫ মিনিটের সেশন</span></h2>
+    <div class="btn-group">
+      <a class="btn" href="#contact"><span class="en">All over Bangladesh</span><span class="bn">সারা বাংলাদেশ</span></a>
+      <a class="btn" href="#contact"><span class="en">Schools &amp; Colleges</span><span class="bn">স্কুল ও কলেজ</span></a>
+      <a class="btn" href="#contact"><span class="en">Under 16</span><span class="bn">১৬ বছরের কম</span></a>
+      <a class="btn" href="#contact"><span class="en">45 Minutes</span><span class="bn">৪৫ মিনিট</span></a>
+    </div>
+    <p><span class="en">Md. Liton Shikder personally visits schools and colleges all over Bangladesh to give 45-minute sessions for students under 16.</span><span class="bn">মোঃ লিটন শিকদার নিজে সারা বাংলাদেশের স্কুল ও কলেজে গিয়ে ১৬ বছরের কম বয়সী শিক্ষার্থীদের জন্য ৪৫ মিনিটের সেশন পরিচালনা করেন।</span></p>
+    <a class="btn accent" href="#booking"><span class="en">Invite us to your institution</span><span class="bn">আপনার প্রতিষ্ঠানে সেশন আয়োজন করুন</span></a>
+  </section>
+
+  <!-- Our Five Pillars -->
+  <section class="alt">
+    <h2><span class="en">Our Five Pillars</span><span class="bn">আমাদের পাঁচ ভিত্তি</span></h2>
+    <div class="grid">
+      <details><summary><span class="en">Compassion</span><span class="bn">মমতা</span></summary><p><span class="en">Understanding others’ pain and standing beside them.</span><span class="bn">অন্যের কষ্ট বোঝা ও পাশে দাঁড়ানো।</span></p></details>
+      <details><summary><span class="en">Values</span><span class="bn">মূল্যবোধ</span></summary><p><span class="en">Practising honesty, responsibility and fairness.</span><span class="bn">সততা, দায়িত্ব ও ন্যায়ের চর্চা।</span></p></details>
+      <details><summary><span class="en">Knowledge</span><span class="bn">জ্ঞান</span></summary><p><span class="en">Learning, understanding and verifying before believing.</span><span class="bn">জানা, বোঝা ও যাচাই করে বিশ্বাস করা।</span></p></details>
+      <details><summary><span class="en">Manners</span><span class="bn">আদব</span></summary><p><span class="en">Speaking with respect and behaving well.</span><span class="bn">সম্মান দিয়ে কথা বলা ও সুন্দর আচরণ।</span></p></details>
+      <details><summary><span class="en">Empathy Skill</span><span class="bn">সহমর্মিতা</span></summary><p><span class="en">Putting yourself in another’s place and understanding how they feel.</span><span class="bn">নিজেকে অন্যের জায়গায় রেখে তার অনুভূতি বোঝা।</span></p></details>
+    </div>
+  </section>
+
+  <!-- Why MHP -->
+  <section id="why" class="alt">
+    <h2><span class="en">Why MHP</span><span class="bn">কেন MHP</span></h2>
+    <ul class="list">
+      <li><span class="en">Character comes before career.</span><span class="bn">ক্যারিয়ারের আগে চরিত্র।</span></li>
+      <li><span class="en">Short, simple 45-minute sessions that fit a school day.</span><span class="bn">স্কুলের রুটিনে সহজে মানানো ৪৫ মিনিটের সংক্ষিপ্ত সেশন।</span></li>
+      <li><span class="en">Real-life examples in language children understand.</span><span class="bn">শিশুদের বোধগম্য ভাষায় বাস্তব জীবনের উদাহরণ।</span></li>
+      <li><span class="en">Respect for every person, whatever their work.</span><span class="bn">পেশা যা-ই হোক, প্রত্যেক মানুষকে সম্মান।</span></li>
+    </ul>
+  </section>
+
+  <!-- Full-View Founder Quote Slider (Left-to-Right Motion, No Cropping) -->
+  <section>
+    <h2><span class="en">Words from the Founder</span><span class="bn">প্রতিষ্ঠাতার বাণী</span></h2>
+    <div class="founder-stage" id="founderStage">
+      <div class="founder-slide active"><a href="q1.jpg" target="_blank" rel="noopener"><img src="q1.jpg" alt="প্রতিষ্ঠাতার বাণী ১"></a></div>
+      <div class="founder-slide"><a href="q2.jpg" target="_blank" rel="noopener"><img src="q2.jpg" alt="প্রতিষ্ঠাতার বাণী ২"></a></div>
+      <div class="founder-slide"><a href="q3.jpg" target="_blank" rel="noopener"><img src="q3.jpg" alt="প্রতিষ্ঠাতার বাণী ৩"></a></div>
+    </div>
+    <div class="slider-controls">
+      <button type="button" class="nv-btn" id="slp" aria-label="Previous">&#8592; <span class="bn">পেছনে</span><span class="en">Prev</span></button>
+      <button type="button" class="nv-btn" id="sln" aria-label="Next"><span class="bn">সামনে</span><span class="en">Next</span> &#8594;</button>
+    </div>
+    <p class="cap"><span class="en">Md. Liton Shikder, Founder &amp; Inspirational Speaker</span><span class="bn">মোঃ লিটন শিকদার, প্রতিষ্ঠাতা ও অনুপ্রেরণামূলক বক্তা</span></p>
+    <p class="slider-note"><span class="en">Pictures slide from left to right every 4 seconds. Tap a picture to see it full size.</span><span class="bn">প্রতি ৪ সেকেন্ডে ছবি বাম থেকে ডানে সরে বদলায়। বড় করে দেখতে ছবিতে চাপ দিন।</span></p>
+  </section>
+
+  <!-- Session Fee -->
+  <section id="fee">
+    <h2><span class="en">Session Fee</span><span class="bn">সেশন ফি</span></h2>
+    <p><strong>📽️ <span class="en">The session is conducted using a projector.</span><span class="bn">প্রজেক্টরের মাধ্যমে সেশন পরিচালনা করা হবে।</span></strong></p>
+    <div class="price-box">
+      <p><span class="en">45-minute session</span><span class="bn">৪৫ মিনিটের সেশন</span></p>
+      <p><del><span class="en">Regular BDT 15,000</span><span class="bn">নিয়মিত ফি ১৫,০০০ টাকা</span></del></p>
+      <p class="now"><span class="en">BDT 10,500</span><span class="bn">১০,৫০০ টাকা</span></p>
+      <p><span class="en">Discounted price (30% off)</span><span class="bn">ছাড়ের পর (৩০% ছাড়)</span></p>
+    </div>
+    <p><span class="en">Outside Dhaka: the institution must also provide train, bus or air fare, and lunch.</span><span class="bn">ঢাকার বাইরে হলে: ট্রেন, বাস বা বিমান ভাড়া এবং দুপুরের খাবার অবশ্যই প্রতিষ্ঠান প্রদান করবে।</span></p>
+    <a class="btn accent" href="#booking"><span class="en">Book Now</span><span class="bn">এখনই বুকিং করুন</span></a>
+  </section>
+
+  <!-- Booking Form -->
+  <section id="booking">
+    <h2><span class="en">Book a Session</span><span class="bn">সেশন বুক করুন</span></h2>
+    <form id="bk">
+      <label><span class="en">Institution name</span><span class="bn">প্রতিষ্ঠানের নাম</span><input id="bn1" type="text" required></label>
+      <label><span class="en">District and address</span><span class="bn">জেলা ও ঠিকানা</span><input id="bn2" type="text" required></label>
+      <label><span class="en">Preferred date</span><span class="bn">পছন্দের তারিখ</span><input id="bn3" type="date" required></label>
+      <label><span class="en">Number of students</span><span class="bn">শিক্ষার্থীর সংখ্যা</span><input id="bn4" type="number" min="1" required></label>
+      <label><span class="en">Your name and designation</span><span class="bn">আপনার নাম ও পদবি</span><input id="bn5" type="text" required></label>
+      <label><span class="en">Mobile number</span><span class="bn">মোবাইল নম্বর</span><input id="bn6" type="tel" required></label>
+      <div class="form-actions">
+        <button class="btn accent" type="submit" value="wa"><span class="en">Book on WhatsApp</span><span class="bn">WhatsApp-এ বুকিং করুন</span></button>
+        <button class="btn" type="submit" value="mail"><span class="en">Book by Email</span><span class="bn">ইমেইলে বুকিং করুন</span></button>
+      </div>
+    </form>
+    <p><span class="en">Your booking is confirmed only after we reply.</span><span class="bn">আমাদের উত্তর পাওয়ার পর বুকিং নিশ্চিত হবে।</span></p>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2><span class="en">Contact</span><span class="bn">যোগাযোগ</span></h2>
+    <div class="btn-group">
+      <a class="btn" href="tel:+8801728266444"><span class="en">Call</span><span class="bn">কল</span>: +880 1728-266444</a>
+      <a class="btn" href="https://wa.me/8801728266444" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn" href="mailto:manushp.2016@gmail.com">manushp.2016@gmail.com</a>
+    </div>
+    <div class="btn-group">
+      <a class="btn" href="https://www.facebook.com/manushhoup/" target="_blank" rel="noopener">Facebook</a>
+      <a class="btn" href="https://www.linkedin.com/company/manushhoup" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://www.youtube.com/@manushhoup" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </section>
+
+  <!-- Terms & Conditions -->
+  <section id="terms" class="alt">
+    <h2><span class="en">Terms &amp; Conditions</span><span class="bn">শর্তাবলি</span></h2>
+    <ul class="list">
+      <li><span class="en">The session is conducted using a projector.</span><span class="bn">প্রজেক্টরের মাধ্যমে সেশন পরিচালনা করা হবে।</span></li>
+      <li><span class="en">The session fee is BDT 10,500 (regular BDT 15,000). Outside Dhaka, travel fare and lunch are provided by the institution.</span><span class="bn">সেশন ফি ১০,৫০০ টাকা (নিয়মিত ১৫,০০০ টাকা)। ঢাকার বাইরে হলে যাতায়াত ভাড়া ও দুপুরের খাবার প্রতিষ্ঠান প্রদান করবে।</span></li>
+      <li><span class="en">A booking request is confirmed only after our reply.</span><span class="bn">আমাদের উত্তর পাওয়ার পরই বুকিং নিশ্চিত হবে।</span></li>
+      <li><span class="en">Date and time are fixed by mutual agreement and may change for unavoidable reasons, with notice.</span><span class="bn">তারিখ ও সময় দুই পক্ষের সম্মতিতে ঠিক হবে। অনিবার্য কারণে আগে জানিয়ে পরিবর্তন হতে পারে।</span></li>
+      <li><span class="en">The institution provides the venue, and its teachers stay present during the session.</span><span class="bn">প্রতিষ্ঠান সেশনের স্থান দেবে এবং সেশন চলাকালে শিক্ষকরা উপস্থিত থাকবেন।</span></li>
+      <li><span class="en">Website text, logo and pictures may not be used commercially without permission.</span><span class="bn">অনুমতি ছাড়া ওয়েবসাইটের লেখা, লোগো ও ছবি বাণিজ্যিকভাবে ব্যবহার করা যাবে না।</span></li>
+    </ul>
+  </section>
+
+  <!-- Privacy Policy -->
+  <section id="privacy">
+    <h2><span class="en">Privacy Policy</span><span class="bn">গোপনীয়তা নীতি</span></h2>
+    <ul class="list">
+      <li><span class="en">The booking form does not store your details on this website. It places them in a WhatsApp message or email that you send yourself.</span><span class="bn">বুকিং ফর্মের তথ্য এই ওয়েবসাইটে জমা থাকে না। তথ্যগুলো WhatsApp বা ইমেইল বার্তায় বসে, যা আপনি নিজে পাঠান।</span></li>
+      <li><span class="en">We use what you send only to arrange the session and do not sell it.</span><span class="bn">আপনার পাঠানো তথ্য শুধু সেশন আয়োজনে ব্যবহার করি, বিক্রি করি না।</span></li>
+      <li><span class="en">Your language choice is saved in your own browser.</span><span class="bn">আপনার বেছে নেওয়া ভাষা আপনার ব্রাউজারেই সংরক্ষিত থাকে।</span></li>
+      <li><span class="en">Google Fonts, Google Translate, WhatsApp and social links follow their own privacy policies.</span><span class="bn">Google Fonts, Google Translate, WhatsApp ও সোশ্যাল লিংকের নিজস্ব গোপনীয়তা নীতি প্রযোজ্য।</span></li>
+      <li><span class="en">We do not ask children for personal information.</span><span class="bn">আমরা শিশুদের কাছে ব্যক্তিগত তথ্য চাই না।</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    © 2026 <span class="en">Manush Hou Prothome. All rights reserved.</span><span class="bn">মানুষ হও প্রথমে। সর্বস্বত্ব সংরক্ষিত।</span><br>
+    Designed by <a href="https://facebook.com/nawvo" target="_blank" rel="noopener">Md. Liton Shikder</a>
+  </footer>
+
 </div>
-
-<nav class="notranslate"><p><b>Select Language / ভাষা নির্বাচন করুন</b></p><button class="btn" data-l="en">English</button><button class="btn" data-l="bn">বাংলা</button><br><select id="gt" aria-label="Google Translate"><option value="">🌐 More languages (Google Translate)</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="zh-CN">中文</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="ms">Bahasa Melayu</option></select></nav>
-
-<!-- মেনুতে শুধু Booking বাটনটি রাখা হলো -->
-<div class="menu"><a class="btn hl" href="#booking"><span class="en">Booking</span><span class="bn">বুকিং</span></a></div>
-
-<header id="home">
-  <h1><span class="en">Manush Hou Prothome<br><small>Be Human First</small></span><span class="bn">মানুষ হও প্রথমে</span></h1>
-  <p><span class="en">Raising the next generation with values, manners and compassion.</span><span class="bn">ভালো মূল্যবোধ, আদব-কায়দা ও মমতা দিয়ে গড়ে উঠুক আগামী প্রজন্ম।</span></p>
-  <p><a class="btn" href="#contact"><span class="en">Contact Us</span><span class="bn">যোগাযোগ করুন</span></a></p>
-</header>
-
-<div class="frame">
-<div class="hero">
-<img class="banner" src="banner.jpg" alt="মানুষ হও প্রথমে, উপস্থাপনায় মোঃ লিটন শিকদার">
-<p class="motto"><span class="en">“Respect people for who they are, not for the work they do.”</span><span class="bn">“মানুষকে সম্মান করো, তার কর্মকে নয়।”</span></p>
-</div>
-</div>
-
-<section id="about" class="alt"><div class="wrap">
-  <h2 class="tag"><span class="en">About Us</span><span class="bn">আমাদের সম্পর্কে</span></h2>
-  <p><span class="en">Manush Hou Prothome (Be Human First) is a values-education initiative. We believe that before becoming a doctor, engineer or scientist, a child should grow up to be a good human being.</span><span class="bn">“মানুষ হও প্রথমে” মূল্যবোধ শিক্ষার একটি উদ্যোগ। আমরা বিশ্বাস করি, ডাক্তার, ইঞ্জিনিয়ার বা বিজ্ঞানী হওয়ার আগে একটি শিশুর ভালো মানুষ হয়ে ওঠা জরুরি।</span></p>
-  <p><span class="en">Founder: Md. Liton Shikder, inspirational speaker, MSS in Social Welfare (University of Dhaka) and Certified QMS Auditor.</span><span class="bn">প্রতিষ্ঠাতা: মোঃ লিটন শিকদার, অনুপ্রেরণামূলক বক্তা, সমাজকল্যাণে এমএসএস (ঢাকা বিশ্ববিদ্যালয়) ও সার্টিফায়েড QMS অডিটর।</span></p>
-</div></section>
-<section class="alt"><div class="wrap">
-  <h2 class="tag"><span class="en">Our Mission</span><span class="bn">আমাদের লক্ষ্য</span></h2>
-  <p><span class="en">To teach morals, manners and values to children under 16 in schools, colleges and madrasas, so that they grow into better human beings.</span><span class="bn">স্কুল, কলেজ ও মাদ্রাসার ১৬ বছরের কম বয়সী শিশুদের নৈতিকতা, আদব-কায়দা ও মূল্যবোধ শেখানো, যাতে তারা আরও ভালো মানুষ হয়ে বেড়ে ওঠে।</span></p>
-</div></section>
-<section id="services"><div class="wrap">
-  <h2><span class="en">45-Minute Sessions</span><span class="bn">৪৫ মিনিটের সেশন</span></h2>
-  <p><a class="btn" href="#contact"><span class="en">All over Bangladesh</span><span class="bn">সারা বাংলাদেশ</span></a><a class="btn" href="#contact"><span class="en">Schools &amp; Colleges</span><span class="bn">স্কুল ও কলেজ</span></a><a class="btn" href="#contact"><span class="en">Under 16</span><span class="bn">১৬ বছরের কম</span></a><a class="btn" href="#contact"><span class="en">45 Minutes</span><span class="bn">৪৫ মিনিট</span></a></p>
-  <p><span class="en">Md. Liton Shikder personally visits schools and colleges all over Bangladesh to give 45-minute sessions for students under 16.</span><span class="bn">মোঃ লিটন শিকদার নিজে সারা বাংলাদেশের স্কুল ও কলেজে গিয়ে ১৬ বছরের কম বয়সী শিক্ষার্থীদের জন্য ৪৫ মিনিটের সেশন পরিচালনা করেন।</span></p>
-  <p><a class="btn" href="#booking"><span class="en">Invite us to your institution</span><span class="bn">আপনার প্রতিষ্ঠানে সেশন আয়োজন করুন</span></a></p>
-</div></section>
-<section class="alt"><div class="wrap">
-  <h2 class="tag"><span class="en">Our Five Pillars</span><span class="bn">আমাদের পাঁচ ভিত্তি</span></h2>
-  <div class="grid">
-    <details><summary><span class="en">Compassion</span><span class="bn">মমতা</span></summary><p><span class="en">Understanding others’ pain and standing beside them.</span><span class="bn">অন্যের কষ্ট বোঝা ও পাশে দাঁড়ানো।</span></p></details>
-    <details><summary><span class="en">Values</span><span class="bn">মূল্যবোধ</span></summary><p><span class="en">Practising honesty, responsibility and fairness.</span><span class="bn">সততা, দায়িত্ব ও ন্যায়ের চর্চা।</span></p></details>
-    <details><summary><span class="en">Knowledge</span><span class="bn">জ্ঞান</span></summary><p><span class="en">Learning, understanding and verifying before believing.</span><span class="bn">জানা, বোঝা ও যাচাই করে বিশ্বাস করা।</span></p></details>
-    <details><summary><span class="en">Manners</span><span class="bn">আদব</span></summary><p><span class="en">Speaking with respect and behaving well.</span><span class="bn">সম্মান দিয়ে কথা বলা ও সুন্দর আচরণ।</span></p></details>
-    <details><summary><span class="en">Empathy Skill</span><span class="bn">সহমর্মিতা</span></summary><p><span class="en">Putting yourself in another’s place and understanding how they feel.</span><span class="bn">নিজেকে অন্যের জায়গায় রেখে তার অনুভূতি বোঝা।</span></p></details>
-  </div>
-</div></section>
-<section id="why" class="alt"><div class="wrap">
-  <h2 class="tag"><span class="en">Why MHP</span><span class="bn">কেন MHP</span></h2>
-  <ul class="list">
-    <li><span class="en">Character comes before career.</span><span class="bn">ক্যারিয়ারের আগে চরিত্র।</span></li>
-    <li><span class="en">Short, simple 45-minute sessions that fit a school day.</span><span class="bn">স্কুলের রুটিনে সহজে মানানো ৪৫ মিনিটের সংক্ষিপ্ত সেশন।</span></li>
-    <li><span class="en">Real-life examples in language children understand.</span><span class="bn">শিশুদের বোধগম্য ভাষায় বাস্তব জীবনের উদাহরণ।</span></li>
-    <li><span class="en">Respect for every person, whatever their work.</span><span class="bn">পেশা যা-ই হোক, প্রত্যেক মানুষকে সম্মান।</span></li>
-  </ul>
-</div></section>
-<section><div class="wrap">
-  <h2><span class="en">Words from the Founder</span><span class="bn">প্রতিষ্ঠাতার বাণী</span></h2>
-  <div class="slider">
-    <a href="q1.jpg" target="_blank" id="sla"><img id="sli" src="q1.jpg" alt="প্রতিষ্ঠাতার বাণী"></a>
-    <button type="button" class="nv" id="slp" aria-label="Previous">&#8249;</button>
-    <button type="button" class="nv r" id="sln" aria-label="Next">&#8250;</button>
-  </div>
-  <p class="cap"><span class="en">Md. Liton Shikder, Founder &amp; Inspirational Speaker</span><span class="bn">মোঃ লিটন শিকদার, প্রতিষ্ঠাতা ও অনুপ্রেরণামূলক বক্তা</span></p>
-  <p><span class="en">Pictures change every 4 seconds. Tap a picture to see it full size.</span><span class="bn">প্রতি ৪ সেকেন্ডে ছবি বদলায়। বড় করে দেখতে ছবিতে চাপ দিন।</span></p>
-</div></section>
-<section id="fee"><div class="wrap">
-  <h2 class="tag"><span class="en">Session Fee</span><span class="bn">সেশন ফি</span></h2>
-  <p><strong>📽️ <span class="en">The session is conducted using a projector.</span><span class="bn">প্রজেক্টরের মাধ্যমে সেশন পরিচালনা করা হবে।</span></strong></p>
-  <div class="price">
-    <p><span class="en">45-minute session</span><span class="bn">৪৫ মিনিটের সেশন</span></p>
-    <p><del><span class="en">Regular BDT 15,000</span><span class="bn">নিয়মিত ফি ১৫,০০০ টাকা</span></del></p>
-    <p class="now"><span class="en">BDT 10,500</span><span class="bn">১০,৫০০ টাকা</span></p>
-    <p><span class="en">Discounted price (30% off)</span><span class="bn">ছাড়ের পর (৩০% ছাড়)</span></p>
-  </div>
-  <p><span class="en">Outside Dhaka: the institution must also provide train, bus or air fare, and lunch.</span><span class="bn">ঢাকার বাইরে হলে: ট্রেন, বাস বা বিমান ভাড়া এবং দুপুরের খাবার অবশ্যই প্রতিষ্ঠান প্রদান করবে।</span></p>
-  <p><a class="btn" href="#booking"><span class="en">Book Now</span><span class="bn">এখনই বুকিং করুন</span></a></p>
-</div></section>
-<section id="booking"><div class="wrap">
-  <h2 class="tag"><span class="en">Book a Session</span><span class="bn">সেশন বুক করুন</span></h2>
-  <form id="bk">
-    <label><span class="en">Institution name</span><span class="bn">প্রতিষ্ঠানের নাম</span><input id="bn1" type="text" required></label>
-    <label><span class="en">District and address</span><span class="bn">জেলা ও ঠিকানা</span><input id="bn2" type="text" required></label>
-    <label><span class="en">Preferred date</span><span class="bn">পছন্দের তারিখ</span><input id="bn3" type="date" required></label>
-    <label><span class="en">Number of students</span><span class="bn">শিক্ষার্থীর সংখ্যা</span><input id="bn4" type="number" min="1" required></label>
-    <label><span class="en">Your name and designation</span><span class="bn">আপনার নাম ও পদবি</span><input id="bn5" type="text" required></label>
-    <label><span class="en">Mobile number</span><span class="bn">মোবাইল নম্বর</span><input id="bn6" type="tel" required></label>
-    <button class="btn" type="submit"><span class="en">Book on WhatsApp</span><span class="bn">WhatsApp-এ বুকিং করুন</span></button>
-    <button class="btn" type="submit" value="mail"><span class="en">Book by Email</span><span class="bn">ইমেইলে বুকিং করুন</span></button>
-  </form>
-  <p><span class="en">Your booking is confirmed only after we reply.</span><span class="bn">আমাদের উত্তর পাওয়ার পর বুকিং নিশ্চিত হবে।</span></p>
-</div></section>
-<section id="contact"><div class="wrap">
-  <h2><span class="en">Contact</span><span class="bn">যোগাযোগ</span></h2>
-  <a class="btn" href="tel:+8801728266444"><span class="en">Call</span><span class="bn">কল</span>: +880 1728-266444</a>
-  <a class="btn" href="https://wa.me/8801728266444">WhatsApp</a>
-  <a class="btn" href="mailto:manushp.2016@gmail.com">manushp.2016@gmail.com</a>
-  <p style="margin-top:20px"><a class="btn" href="https://www.facebook.com/manushhoup/" target="_blank" rel="noopener">Facebook</a><a class="btn" href="https://www.linkedin.com/company/manushhoup" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://www.youtube.com/@manushhoup" target="_blank" rel="noopener">YouTube</a></p>
-</div></section>
-<section id="terms" class="alt"><div class="wrap">
-  <h2 class="tag"><span class="en">Terms &amp; Conditions</span><span class="bn">শর্তাবলি</span></h2>
-  <ul class="list">
-    <li><span class="en">The session is conducted using a projector.</span><span class="bn">প্রজেক্টরের মাধ্যমে সেশন পরিচালনা করা হবে।</span></li>
-    <li><span class="en">The session fee is BDT 10,500 (regular BDT 15,000). Outside Dhaka, travel fare and lunch are provided by the institution.</span><span class="bn">সেশন ফি ১০,৫০০ টাকা (নিয়মিত ১৫,০০০ টাকা)। ঢাকার বাইরে হলে যাতায়াত ভাড়া ও দুপুরের খাবার প্রতিষ্ঠান প্রদান করবে।</span></li>
-    <li><span class="en">A booking request is confirmed only after our reply.</span><span class="bn">আমাদের উত্তর পাওয়ার পরই বুকিং নিশ্চিত হবে।</span></li>
-    <li><span class="en">Date and time are fixed by mutual agreement and may change for unavoidable reasons, with notice.</span><span class="bn">তারিখ ও সময় দুই পক্ষের সম্মতিতে ঠিক হবে। অনিবার্য কারণে আগে জানিয়ে পরিবর্তন হতে পারে।</span></li>
-    <li><span class="en">The institution provides the venue, and its teachers stay present during the session.</span><span class="bn">প্রতিষ্ঠান সেশনের স্থান দেবে এবং সেশন চলাকালে শিক্ষকরা উপস্থিত থাকবেন।</span></li>
-    <li><span class="en">Website text, logo and pictures may not be used commercially without permission.</span><span class="bn">অনুমতি ছাড়া ওয়েবসাইটের লেখা, লোগো ও ছবি বাণিজ্যিকভাবে ব্যবহার করা যাবে না।</span></li>
-  </ul>
-</div></section>
-<section id="privacy"><div class="wrap">
-  <h2 class="tag"><span class="en">Privacy Policy</span><span class="bn">গোপনীয়তা নীতি</span></h2>
-  <ul class="list">
-    <li><span class="en">The booking form does not store your details on this website. It places them in a WhatsApp message or email that you send yourself.</span><span class="bn">বুকিং ফর্মের তথ্য এই ওয়েবসাইটে জমা থাকে না। তথ্যগুলো WhatsApp বা ইমেইল বার্তায় বসে, যা আপনি নিজে পাঠান।</span></li>
-    <li><span class="en">We use what you send only to arrange the session and do not sell it.</span><span class="bn">আপনার পাঠানো তথ্য শুধু সেশন আয়োজনে ব্যবহার করি, বিক্রি করি না।</span></li>
-    <li><span class="en">Your language choice is saved in your own browser.</span><span class="bn">আপনার বেছে নেওয়া ভাষা আপনার ব্রাউজারেই সংরক্ষিত থাকে।</span></li>
-    <li><span class="en">Google Fonts, Google Translate, WhatsApp and social links follow their own privacy policies.</span><span class="bn">Google Fonts, Google Translate, WhatsApp ও সোশ্যাল লিংকের নিজস্ব গোপনীয়তা নীতি প্রযোজ্য।</span></li>
-    <li><span class="en">We do not ask children for personal information.</span><span class="bn">আমরা শিশুদের কাছে ব্যক্তিগত তথ্য চাই না।</span></li>
-  </ul>
-</div></section>
-<footer>© 2026 <span class="en">Manush Hou Prothome. All rights reserved.</span><span class="bn">মানুষ হও প্রথমে। সর্বস্বত্ব সংরক্ষিত।</span><br>Designed by <a href="https://facebook.com/nawvo" target="_blank" rel="noopener" style="color:#fff;font-weight:800">Md. Liton Shikder</a></footer>
 
 <script>
 (function () {
-  // 4-dot corner menu toggle
-  const btn = document.getElementById('fourDotBtn');
-  const menu = document.getElementById('fourDotMenu');
-  if (btn && menu) {
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      const isOpen = menu.classList.toggle('open');
-      btn.setAttribute('aria-expanded', String(isOpen));
+  // 1. Language Switcher
+  const htmlEl = document.documentElement;
+  const savedLang = localStorage.getItem('mhp_lang') || 'bn';
+  function setLang(lang) {
+    htmlEl.setAttribute('data-lang', lang);
+    htmlEl.setAttribute('lang', lang);
+    localStorage.setItem('mhp_lang', lang);
+    document.querySelectorAll('.lang-btn[data-l]').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-l') === lang);
     });
-    menu.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        menu.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
+  }
+  setLang(savedLang);
+  document.querySelectorAll('.lang-btn[data-l]').forEach(btn => {
+    btn.addEventListener('click', () => setLang(btn.getAttribute('data-l')));
+  });
+
+  // Google Translate Redirect Helper
+  const gt = document.getElementById('gt');
+  if (gt) {
+    gt.addEventListener('change', function () {
+      if (!this.value) return;
+      const targetUrl = 'https://translate.google.com/translate?sl=auto&tl=' + encodeURIComponent(this.value) + '&u=' + encodeURIComponent(window.location.href);
+      window.open(targetUrl, '_blank', 'noopener');
+      this.value = '';
+    });
+  }
+
+  // 2. 4-Dot Corner Menu Toggle
+  const fourDotBtn = document.getElementById('fourDotBtn');
+  const fourDotMenu = document.getElementById('fourDotMenu');
+  if (fourDotBtn && fourDotMenu) {
+    fourDotBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      const isOpen = fourDotMenu.classList.toggle('open');
+      fourDotBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    fourDotMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        fourDotMenu.classList.remove('open');
+        fourDotBtn.setAttribute('aria-expanded', 'false');
       });
     });
-    document.addEventListener('click', function (e) {
-      if (!menu.contains(e.target) && !btn.contains(e.target)) {
-        menu.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
+    document.addEventListener('click', (e) => {
+      if (!fourDotMenu.contains(e.target) && !fourDotBtn.contains(e.target)) {
+        fourDotMenu.classList.remove('open');
+        fourDotBtn.setAttribute('aria-expanded', 'false');
       }
     });
   }
 
-  // Left-to-right top banner slider
-  const slides = document.querySelectorAll('#topBannerLtr .ltr-slide');
-  if (slides.length > 1) {
+  // 3. Left-to-Right Slider Helper (Full View, Auto-Advance)
+  function initLtrSlider(slides, intervalMs) {
+    if (!slides || slides.length < 2) return { next: () => {}, prev: () => {} };
     let idx = 0;
-    setInterval(function () {
-      const prev = slides[idx];
-      idx = (idx + 1) % slides.length;
-      const next = slides[idx];
+    function goTo(nextIdx) {
+      const target = (nextIdx + slides.length) % slides.length;
+      if (target === idx) return;
+      const prevSlide = slides[idx];
+      const nextSlide = slides[target];
 
-      prev.classList.remove('active');
-      prev.classList.add('exit-right');
+      slides.forEach(s => s.classList.remove('exit-right'));
+      prevSlide.classList.remove('active');
+      prevSlide.classList.add('exit-right');
 
-      next.style.transition = 'none';
-      next.style.transform = 'translateX(-100%)';
-      next.classList.add('active');
+      nextSlide.style.transition = 'none';
+      nextSlide.style.transform = 'translateX(-100%)';
+      nextSlide.classList.add('active');
 
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          next.style.transition = '';
-          next.style.transform = '';
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          nextSlide.style.transition = '';
+          nextSlide.style.transform = '';
         });
       });
 
-      setTimeout(function () {
-        prev.classList.remove('exit-right');
-      }, 700);
-    }, 4000);
+      setTimeout(() => {
+        prevSlide.classList.remove('exit-right');
+      }, 680);
+
+      idx = target;
+    }
+    setInterval(() => goTo(idx + 1), intervalMs);
+    return {
+      next: () => goTo(idx + 1),
+      prev: () => goTo(idx - 1)
+    };
+  }
+
+  // Top Banner Slider (Left-to-Right)
+  initLtrSlider(document.querySelectorAll('#topBannerStage .ltr-slide'), 4000);
+
+  // Founder Quote Slider (Left-to-Right)
+  const founderSlider = initLtrSlider(document.querySelectorAll('#founderStage .founder-slide'), 4000);
+  const sln = document.getElementById('sln');
+  const slp = document.getElementById('slp');
+  if (sln) sln.addEventListener('click', () => founderSlider.next());
+  if (slp) slp.addEventListener('click', () => founderSlider.prev());
+
+  // 4. Booking Form (WhatsApp & Email)
+  const bkForm = document.getElementById('bk');
+  if (bkForm) {
+    bkForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const inst = document.getElementById('bn1').value.trim();
+      const addr = document.getElementById('bn2').value.trim();
+      const date = document.getElementById('bn3').value.trim();
+      const students = document.getElementById('bn4').value.trim();
+      const name = document.getElementById('bn5').value.trim();
+      const phone = document.getElementById('bn6').value.trim();
+
+      const msg =
+        "Session Booking Request (Manush Hou Prothome)\n" +
+        "Institution: " + inst + "\n" +
+        "District & Address: " + addr + "\n" +
+        "Preferred Date: " + date + "\n" +
+        "Students: " + students + "\n" +
+        "Name & Designation: " + name + "\n" +
+        "Mobile: " + phone;
+
+      const submitter = e.submitter ? e.submitter.value : 'wa';
+      if (submitter === 'mail') {
+        window.location.href =
+          "mailto:manushp.2016@gmail.com?subject=" +
+          encodeURIComponent("Session Booking - " + inst) +
+          "&body=" + encodeURIComponent(msg);
+      } else {
+        window.open(
+          "https://wa.me/8801728266444?text=" + encodeURIComponent(msg),
+          "_blank",
+          "noopener"
+        );
+      }
+    });
   }
 })();
 </script>
-<script src="app.js?v=3"></script>
 </body>
 </html>
-```[cite: 1]
