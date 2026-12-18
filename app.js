@@ -77,7 +77,7 @@ if(COUNTER){var gc=document.createElement('script');gc.async=true;gc.src='https:
    'all' = everyone sees it in the footer
    ''    = off
    Also turn on in GoatCounter: Settings > Site > "Allow adding visitor counts on your website" */
-var SHOW_VISITORS='me';
+var SHOW_VISITORS='all';
 if(COUNTER&&(SHOW_VISITORS==='all'||(SHOW_VISITORS==='me'&&location.hash==='#visits'))){
  fetch('https://'+COUNTER+'.goatcounter.com/counter/TOTAL.json').then(function(r){return r.json()}).then(function(d){
   var p=document.createElement('p'),b=document.createElement('b');p.style.marginTop='8px';
