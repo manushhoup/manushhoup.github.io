@@ -87,6 +87,10 @@ html[data-lang=en] .lang [data-l=en],html[data-lang=bn] .lang [data-l=bn]{backgr
 .nv.r{left:auto;right:-14px}
 .dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
 #pd i{background:rgba(255,255,255,.35)}#pd i.on{background:var(--gold)}
+.bs{padding:70px 0 0}.bsl{position:relative;background:#fff;border:1px solid var(--line);border-radius:24px;padding:10px;box-shadow:0 18px 44px rgba(14,59,46,.12)}
+.bsv{overflow:hidden;border-radius:16px}.bt{display:flex;transition:transform .8s cubic-bezier(.65,0,.35,1)}
+.bt img{flex:0 0 100%;width:100%;height:auto;cursor:zoom-in}
+.bsl .nv{left:22px}.bsl .nv.r{left:auto;right:22px}
 .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--ink);width:22px;border-radius:6px;transition:.3s}
 .cap{text-align:center;margin-top:14px;color:var(--mut)}
 /* price */
@@ -157,6 +161,11 @@ footer a{color:var(--gold);font-weight:600}
  <div><b>5</b><span><span class="en">Core pillars</span><span class="bn">মূল ভিত্তি</span></span></div>
  <div><b>🇧🇩</b><span><span class="en">All over Bangladesh</span><span class="bn">সারা বাংলাদেশ</span></span></div>
 </div></div>
+
+<section class="bs"><div class="w rv">
+ <div class="bsl"><div class="bsv"><div class="bt" id="bt"></div></div><button class="nv" id="bp" aria-label="Previous">‹</button><button class="nv r" id="bnx" aria-label="Next">›</button></div>
+ <div class="dots" id="bd"></div>
+</div></section>
 
 <section id="about"><div class="w">
  <h2 class="rv"><span class="en">About Us</span><span class="bn">আমাদের সম্পর্কে</span></h2>
@@ -296,6 +305,25 @@ function run(){if(!ok.length){im.parentNode.parentNode.remove();return}
  if(ok.length>1)t=setInterval(function(){go(k+1)},4000)}
 L.forEach(function(u){var x=new Image();x.onload=function(){ok.push(u);if(!--left)run()};x.onerror=function(){if(!--left)run()};x.src=u});
 im.onclick=function(){window.open(ok[k],'_blank')}})();
+/* big banner slider: slides left to right */
+(function(){var L=['values.png','manners.png','empathy.png'],ok=[],left=L.length,bt=$('#bt'),bd=$('#bd'),n,i,t,busy=false;
+function pos(a){bt.style.transition=a?'':'none';bt.style.transform='translateX(-'+i*100+'%)';
+ [].forEach.call(bd.children,function(d,j){d.className=j===(n-i)%n?'on':''});}
+function step(d){if(busy)return;if(d>0&&i===n){i=0;pos(false);bt.offsetWidth}busy=true;i+=d;pos(true)}
+function auto(){clearInterval(t);if(n>1)t=setInterval(function(){step(-1)},4500)}
+function run(){ok=L.filter(function(u){return ok.indexOf(u)>-1});n=ok.length;
+ if(!n){$('.bs').remove();return}
+ var dom=[ok[0]].concat(ok.slice(1).reverse(),[ok[0]]);
+ bt.innerHTML=dom.map(function(u){return'<img src="'+u+'" alt="মানুষ হও প্রথমে">'}).join('');
+ [].forEach.call(bt.children,function(im){im.onclick=function(){window.open(im.getAttribute('src'),'_blank')}});
+ bd.innerHTML=ok.map(function(){return'<i></i>'}).join('');
+ i=n;pos(false);
+ bt.addEventListener('transitionend',function(){if(i<=0){i=n;pos(false)}busy=false});
+ if(n<2){$('#bp').style.display=$('#bnx').style.display='none';return}
+ $('#bp').onclick=function(){step(1);auto()};$('#bnx').onclick=function(){step(-1);auto()};
+ var b=$('.bsl');b.onmouseenter=function(){clearInterval(t)};b.onmouseleave=auto;auto()}
+L.forEach(function(u){var x=new Image();x.onload=function(){ok.push(u);if(!--left)run()};x.onerror=function(){if(!--left)run()};x.src=u});
+})();
 /* booking */
 $('#bk').addEventListener('submit',function(e){e.preventDefault();
  var v=function(id){return $('#'+id).value.trim()};
