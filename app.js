@@ -71,3 +71,15 @@ $('#bk').addEventListener('submit',function(e){e.preventDefault();
 var COUNTER='manushhoup';
 if(COUNTER){var gc=document.createElement('script');gc.async=true;gc.src='https://gc.zgo.at/count.js';
  gc.setAttribute('data-goatcounter','https://'+COUNTER+'.goatcounter.com/count');document.head.appendChild(gc)}
+
+/* ===== SHOW VISIT COUNT ON THE SITE =====
+   'me'  = only you see it: open  manushhoup.github.io/#visits
+   'all' = everyone sees it in the footer
+   ''    = off
+   Also turn on in GoatCounter: Settings > Site > "Allow adding visitor counts on your website" */
+var SHOW_VISITORS='me';
+if(COUNTER&&(SHOW_VISITORS==='all'||(SHOW_VISITORS==='me'&&location.hash==='#visits'))){
+ fetch('https://'+COUNTER+'.goatcounter.com/counter/TOTAL.json').then(function(r){return r.json()}).then(function(d){
+  var p=document.createElement('p'),b=document.createElement('b');p.style.marginTop='8px';
+  p.innerHTML='<span class="en">Total visits: </span><span class="bn">মোট ভিজিট: </span>';
+  b.textContent=d.count;p.appendChild(b);document.querySelector('footer .w').appendChild(p)}).catch(function(){})}
