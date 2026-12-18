@@ -63,3 +63,11 @@ $('#bk').addEventListener('submit',function(e){e.preventDefault();
  else window.open('https://wa.me/8801728266444?text='+encodeURIComponent(t),'_blank');
 });
 })();
+
+/* ===== VISITOR STATS (GoatCounter, free) =====
+   1) Sign up at goatcounter.com and choose a site code (example: manushhoup)
+   2) Put that code between the quotes below. Leave it empty to keep stats off.
+   3) Your visitor summary is at https://YOURCODE.goatcounter.com */
+var COUNTER='';
+if(COUNTER){var gc=document.createElement('script');gc.async=true;gc.src='https://gc.zgo.at/count.js';
+ gc.setAttribute('data-goatcounter','https://'+COUNTER+'.goatcounter.com/count');document.head.appendChild(gc)}
