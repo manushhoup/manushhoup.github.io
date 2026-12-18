@@ -1,73 +1,172 @@
-(function(){
-var $=function(s){return document.querySelector(s)},H=document.documentElement;
-/* language */
-function setL(l){H.dataset.lang=l;H.lang=l;try{localStorage.setItem('mhp-lang',l)}catch(e){}}
-try{var sv=localStorage.getItem('mhp-lang');if(sv==='en'||sv==='bn')setL(sv)}catch(e){}
-document.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){setL(b.dataset.l)}});
-/* mobile menu */
-$('#bg').onclick=function(){$('#lk').classList.toggle('open')};
-$('#lk').onclick=function(){this.classList.remove('open')};
-/* reveal */
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
-/* slider: auto-detects q1.jpg ... q20.jpg */
-var imgs=[],i=0,si=$('#si'),dt=$('#dt'),tm;
-function show(n){i=(n+imgs.length)%imgs.length;si.src=imgs[i];[].forEach.call(dt.children,function(d,k){d.className=k===i?'on':''})}
-function start(){clearInterval(tm);if(imgs.length>1)tm=setInterval(function(){show(i+1)},4000)}
-function build(){if(!imgs.length){$('#sl').style.display='none';return}
- dt.innerHTML=imgs.map(function(){return'<i></i>'}).join('');show(0);start();
- if(imgs.length<2){$('#sp').style.display=$('#sn').style.display='none'}}
-var n=1,found=[];
-(function probe(){if(n>20)return fin();var im=new Image(),u='q'+n+'.jpg';
- im.onload=function(){found.push(u);n++;probe()};im.onerror=fin;im.src=u})();
-function fin(){imgs=found;build()}
-$('#sp').onclick=function(){show(i-1);start()};$('#sn').onclick=function(){show(i+1);start()};
-si.onclick=function(){window.open(imgs[i],'_blank')};
-/* ===== SESSION VIDEO SETTINGS (edit here) =====
-   Option 1: upload a file named session.mp4 to GitHub (same folder as index.html)
-   Option 2: paste a YouTube link or video ID inside the quotes below (best for big videos) */
-var VIDEO={youtube:'',file:'session.mp4'};
-(function(){var box=$('#vid'),ph='<div class="vph"><b>▶</b><span class="en">Session video coming soon</span><span class="bn">সেশনের ভিডিও শীঘ্রই আসছে</span></div>';
-box.innerHTML=ph;
-if(VIDEO.youtube){var m=VIDEO.youtube.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/),id=m?m[1]:VIDEO.youtube.trim();
- box.innerHTML='<iframe src="https://www.youtube.com/embed/'+id+'?rel=0" title="Session video" loading="lazy" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe>';return}
-var v=document.createElement('video');v.controls=true;v.preload='metadata';v.setAttribute('playsinline','');
-v.onloadedmetadata=function(){box.innerHTML='';box.appendChild(v)};v.onerror=function(){box.innerHTML=ph};v.src=VIDEO.file})();
-/* big banner slider: slides left to right */
-(function(){var L=['values.png','manners.png','empathy.png'],ok=[],left=L.length,bt=$('#bt'),bd=$('#bd'),n,i,t,busy=false;
-function pos(a){bt.style.transition=a?'':'none';bt.style.transform='translateX(-'+i*100+'%)';
- [].forEach.call(bd.children,function(d,j){d.className=j===(n-i)%n?'on':''});}
-function step(d){if(busy)return;if(d>0&&i===n){i=0;pos(false);bt.offsetWidth}busy=true;i+=d;pos(true)}
-function auto(){clearInterval(t);if(n>1)t=setInterval(function(){step(-1)},4500)}
-function run(){ok=L.filter(function(u){return ok.indexOf(u)>-1});n=ok.length;
- if(!n){$('.bs').remove();return}
- var dom=[ok[0]].concat(ok.slice(1).reverse(),[ok[0]]);
- bt.innerHTML=dom.map(function(u){return'<img src="'+u+'" alt="মানুষ হও প্রথমে">'}).join('');
- [].forEach.call(bt.children,function(im){im.onclick=function(){window.open(im.getAttribute('src'),'_blank')}});
- bd.innerHTML=ok.map(function(){return'<i></i>'}).join('');
- i=n;pos(false);
- bt.addEventListener('transitionend',function(){if(i<=0){i=n;pos(false)}busy=false});
- if(n<2){$('#bp').style.display=$('#bnx').style.display='none';return}
- $('#bp').onclick=function(){step(1);auto()};$('#bnx').onclick=function(){step(-1);auto()};
- var b=$('.bsl');b.onmouseenter=function(){clearInterval(t)};b.onmouseleave=auto;auto()}
-L.forEach(function(u){var x=new Image();x.onload=function(){ok.push(u);if(!--left)run()};x.onerror=function(){if(!--left)run()};x.src=u});
-})();
-/* booking */
-$('#bk').addEventListener('submit',function(e){e.preventDefault();
- var v=function(id){return $('#'+id).value.trim()};
- var t='মানুষ হও প্রথমে: সেশন বুকিং / Session Booking\n\n'+
- 'প্রতিষ্ঠান / Institution: '+v('f1')+'\nঠিকানা / Address: '+v('f2')+'\nতারিখ / Date: '+v('f3')+
- '\nশিক্ষার্থী / Students: '+v('f4')+'\nনাম ও পদবি / Name: '+v('f5')+'\nমোবাইল / Mobile: '+v('f6');
- if(e.submitter&&e.submitter.value==='mail')
-  location.href='mailto:manushp.2016@gmail.com?subject='+encodeURIComponent('Session Booking: '+v('f1'))+'&body='+encodeURIComponent(t);
- else window.open('https://wa.me/8801728266444?text='+encodeURIComponent(t),'_blank');
-});
-})();
+<!DOCTYPE html>
+<html lang="bn" data-lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="xTBO8BUEcIEDiNjOYigqcJ2uzBhZVFoofjlZWJuWo3M">
+<title>Manush Hou Prothome | মানুষ হও প্রথমে</title>
+<meta name="description" content="We work to teach children good values, manners, and kindness to help them grow into better humans.">
+<meta name="theme-color" content="#0e3b2e">
+<meta property="og:title" content="মানুষ হও প্রথমে">
+<meta property="og:description" content="We work to teach children good values, manners, and kindness to help them grow into better humans.">
+<meta property="og:image" content="https://manushhoup.github.io/logo.png?v=2">
+<meta property="og:url" content="https://manushhoup.github.io">
+<meta property="og:type" content="website">
+<link rel="icon" href="logo.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<div class="top"><div class="w bar">
+ <a class="brand" href="#home"><img src="logo.png?v=2" alt="Logo" onerror="this.style.display='none'"><span><span class="bn">মানুষ হও প্রথমে</span><span class="en">Manush Hou Prothome</span></span></a>
+ <nav class="links" id="lk">
+  <a href="#about"><span class="en">About</span><span class="bn">সম্পর্কে</span></a>
+  <a href="#pillars"><span class="en">Pillars</span><span class="bn">পাঁচ ভিত্তি</span></a>
+  <a href="#why"><span class="en">Why MHP</span><span class="bn">কেন MHP</span></a>
+  <a href="#fee"><span class="en">Fee</span><span class="bn">ফি</span></a>
+  <a href="#contact"><span class="en">Contact</span><span class="bn">যোগাযোগ</span></a>
+  <a href="#terms"><span class="en">Terms</span><span class="bn">শর্তাবলি</span></a>
+ </nav>
+ <div class="lang notranslate" role="group" aria-label="Language"><button data-l="bn">বাংলা</button><button data-l="en">EN</button></div>
+ <a class="btn p" href="#booking" style="padding:8px 18px"><span class="en">Book</span><span class="bn">বুকিং</span></a>
+ <button class="burger" id="bg" aria-label="Menu">☰</button>
+</div></div>
 
-/* ===== VISITOR STATS (GoatCounter, free) =====
-   1) Sign up at goatcounter.com and choose a site code (example: manushhoup)
-   2) Put that code between the quotes below. Leave it empty to keep stats off.
-   3) Your visitor summary is at https://YOURCODE.goatcounter.com */
-var COUNTER='';
-if(COUNTER){var gc=document.createElement('script');gc.async=true;gc.src='https://gc.zgo.at/count.js';
- gc.setAttribute('data-goatcounter','https://'+COUNTER+'.goatcounter.com/count');document.head.appendChild(gc)}
+<div class="w pre">
+ <div class="ls2 notranslate"><b>Select Language / ভাষা নির্বাচন করুন</b><span><button data-l="bn">বাংলা</button><button data-l="en">English</button></span></div>
+ <div class="frame"><img src="banner.jpg" alt="মানুষ হও প্রথমে, উপস্থাপনায় মোঃ লিটন শিকদার" onerror="this.closest('.pre').querySelector('.frame').remove()"></div>
+</div>
+
+<header class="hero" id="home"><div class="w hg">
+ <div>
+  <img class="hl" src="logo.png?v=2" alt="মানুষ হও প্রথমে লোগো" onerror="this.remove()">
+  <h1><span class="bn">মানুষ হও প্রথমে</span><span class="en">Manush Hou Prothome<small>Be Human First</small></span></h1>
+  <p class="s"><span class="en">Raising the next generation with values, manners and compassion.</span><span class="bn">ভালো মূল্যবোধ, আদব-কায়দা ও মমতা দিয়ে গড়ে উঠুক আগামী প্রজন্ম।</span></p>
+  <a class="btn p" href="#booking"><span class="en">Invite us to your school</span><span class="bn">আপনার প্রতিষ্ঠানে আমন্ত্রণ জানান</span></a>
+  <a class="btn" href="#contact"><span class="en">Contact Us</span><span class="bn">যোগাযোগ</span></a>
+  <p class="motto"><span class="en">“Respect people for who they are, not for the work they do.”</span><span class="bn">“মানুষকে সম্মান করো, তার কর্মকে নয়।”</span></p>
+ </div>
+ <div><div class="shot vid" id="vid"></div></div>
+</div></header>
+
+<div class="w stats rv"><div class="sg">
+ <div><b>45</b><span><span class="en">Minute sessions</span><span class="bn">মিনিটের সেশন</span></span></div>
+ <div><b>&lt;16</b><span><span class="en">Student age</span><span class="bn">শিক্ষার্থীর বয়স</span></span></div>
+ <div><b>5</b><span><span class="en">Core pillars</span><span class="bn">মূল ভিত্তি</span></span></div>
+ <div><b>🇧🇩</b><span><span class="en">All over Bangladesh</span><span class="bn">সারা বাংলাদেশ</span></span></div>
+</div></div>
+
+<section class="bs"><div class="w rv">
+ <div class="bsl"><div class="bsv"><div class="bt" id="bt"></div></div><button class="nv" id="bp" aria-label="Previous">‹</button><button class="nv r" id="bnx" aria-label="Next">›</button></div>
+ <div class="dots" id="bd"></div>
+</div></section>
+
+<section id="about"><div class="w">
+ <h2 class="rv"><span class="en">About Us</span><span class="bn">আমাদের সম্পর্কে</span></h2>
+ <div class="two">
+  <div class="card rv"><h3><span class="en">Who we are</span><span class="bn">আমরা কারা</span></h3>
+   <p><span class="en">Manush Hou Prothome (Be Human First) is a values-education initiative. We believe that before becoming a doctor, engineer or scientist, a child should grow up to be a good human being.</span><span class="bn">“মানুষ হও প্রথমে” মূল্যবোধ শিক্ষার একটি উদ্যোগ। আমরা বিশ্বাস করি, ডাক্তার, ইঞ্জিনিয়ার বা বিজ্ঞানী হওয়ার আগে একটি শিশুর ভালো মানুষ হয়ে ওঠা জরুরি।</span></p></div>
+  <div class="card rv"><h3><span class="en">Our Mission</span><span class="bn">আমাদের লক্ষ্য</span></h3>
+   <p><span class="en">To teach morals, manners and values to children under 16 in schools, colleges and madrasas, so that they grow into better human beings.</span><span class="bn">স্কুল, কলেজ ও মাদ্রাসার ১৬ বছরের কম বয়সী শিশুদের নৈতিকতা, আদব-কায়দা ও মূল্যবোধ শেখানো, যাতে তারা আরও ভালো মানুষ হয়ে বেড়ে ওঠে।</span></p></div>
+ </div>
+ <div class="card rv" style="margin-top:28px"><h3><span class="en">Founder</span><span class="bn">প্রতিষ্ঠাতা</span></h3>
+  <p><span class="pill"><span class="en">Inspirational Speaker</span><span class="bn">অনুপ্রেরণামূলক বক্তা</span></span><span class="pill"><span class="en">MSS, University of Dhaka</span><span class="bn">এমএসএস, ঢাকা বিশ্ববিদ্যালয়</span></span><span class="pill"><span class="en">Certified QMS Auditor</span><span class="bn">সার্টিফায়েড QMS অডিটর</span></span></p>
+  <p><span class="en"><b>Md. Liton Shikder</b> personally visits schools and colleges all over Bangladesh to give 45-minute sessions for students under 16.</span><span class="bn"><b>মোঃ লিটন শিকদার</b> নিজে সারা বাংলাদেশের স্কুল ও কলেজে গিয়ে ১৬ বছরের কম বয়সী শিক্ষার্থীদের জন্য ৪৫ মিনিটের সেশন পরিচালনা করেন।</span></p></div>
+</div></section>
+
+<section id="pillars" class="alt"><div class="w">
+ <h2 class="rv"><span class="en">Our Five Pillars</span><span class="bn">আমাদের পাঁচ ভিত্তি</span></h2>
+ <div class="pg">
+  <div class="card rv"><i>ম</i><h3><span class="en">Compassion</span><span class="bn">মমতা</span></h3><p><span class="en">Understanding others’ pain and standing beside them.</span><span class="bn">অন্যের কষ্ট বোঝা ও পাশে দাঁড়ানো।</span></p></div>
+  <div class="card rv"><i>মূ</i><h3><span class="en">Values</span><span class="bn">মূল্যবোধ</span></h3><p><span class="en">Practising honesty, responsibility and fairness.</span><span class="bn">সততা, দায়িত্ব ও ন্যায়ের চর্চা।</span></p></div>
+  <div class="card rv"><i>জ্ঞা</i><h3><span class="en">Knowledge</span><span class="bn">জ্ঞান</span></h3><p><span class="en">Learning, understanding and verifying before believing.</span><span class="bn">জানা, বোঝা ও যাচাই করে বিশ্বাস করা।</span></p></div>
+  <div class="card rv"><i>আ</i><h3><span class="en">Manners</span><span class="bn">আদব</span></h3><p><span class="en">Speaking with respect and behaving well.</span><span class="bn">সম্মান দিয়ে কথা বলা ও সুন্দর আচরণ।</span></p></div>
+  <div class="card rv"><i>স</i><h3><span class="en">Empathy Skill</span><span class="bn">সহমর্মিতা</span></h3><p><span class="en">Putting yourself in another’s place and understanding how they feel.</span><span class="bn">নিজেকে অন্যের জায়গায় রেখে তার অনুভূতি বোঝা।</span></p></div>
+ </div>
+</div></section>
+
+<section id="why"><div class="w two" style="align-items:center">
+ <div class="rv"><h2><span class="en">Why MHP</span><span class="bn">কেন MHP</span></h2>
+  <ul class="ck">
+   <li><span class="en">Character comes before career.</span><span class="bn">ক্যারিয়ারের আগে চরিত্র।</span></li>
+   <li><span class="en">Short, simple 45-minute sessions that fit a school day.</span><span class="bn">স্কুলের রুটিনে সহজে মানানো ৪৫ মিনিটের সংক্ষিপ্ত সেশন।</span></li>
+   <li><span class="en">Real-life examples in language children understand.</span><span class="bn">শিশুদের বোধগম্য ভাষায় বাস্তব জীবনের উদাহরণ।</span></li>
+   <li><span class="en">Respect for every person, whatever their work.</span><span class="bn">পেশা যা-ই হোক, প্রত্যেক মানুষকে সম্মান।</span></li>
+  </ul></div>
+ <div class="rv">
+  <div class="sl" id="sl"><img id="si" src="q1.jpg" alt="প্রতিষ্ঠাতার বাণী"><button class="nv" id="sp" aria-label="Previous">‹</button><button class="nv r" id="sn" aria-label="Next">›</button></div>
+  <div class="dots" id="dt"></div>
+  <p class="cap"><span class="en">Words from the Founder · tap image to enlarge</span><span class="bn">প্রতিষ্ঠাতার বাণী · বড় করতে ছবিতে চাপ দিন</span></p>
+ </div>
+</div></section>
+
+<section id="fee" class="alt"><div class="w">
+ <h2 class="rv"><span class="en">Session Fee</span><span class="bn">সেশন ফি</span></h2>
+ <div class="price rv">
+  <p><span class="en">📽️ The session is conducted using a projector.</span><span class="bn">📽️ প্রজেক্টরের মাধ্যমে সেশন পরিচালনা করা হবে।</span></p>
+  <p style="margin-top:14px"><span class="en">45-minute session</span><span class="bn">৪৫ মিনিটের সেশন</span> <span class="off"><span class="en">30% off</span><span class="bn">৩০% ছাড়</span></span></p>
+  <p class="now"><span class="en">BDT 10,500</span><span class="bn">১০,৫০০ টাকা</span></p>
+  <p><del><span class="en">Regular BDT 15,000</span><span class="bn">নিয়মিত ফি ১৫,০০০ টাকা</span></del></p>
+  <div class="note" style="color:#2a2100"><span class="en">Outside Dhaka: the institution must also provide train, bus or air fare, and lunch.</span><span class="bn">ঢাকার বাইরে হলে: ট্রেন, বাস বা বিমান ভাড়া এবং দুপুরের খাবার অবশ্যই প্রতিষ্ঠান প্রদান করবে।</span></div>
+ </div>
+</div></section>
+
+<section id="booking"><div class="w">
+ <h2 class="rv"><span class="en">Book a Session</span><span class="bn">সেশন বুক করুন</span></h2>
+ <p class="lead" style="margin-bottom:26px"><span class="en">Fill in the form and send it by WhatsApp or email. Your booking is confirmed only after we reply.</span><span class="bn">ফর্ম পূরণ করে WhatsApp বা ইমেইলে পাঠান। আমাদের উত্তর পাওয়ার পর বুকিং নিশ্চিত হবে।</span></p>
+ <form id="bk" class="card rv">
+  <label><span><span class="en">Institution name</span><span class="bn">প্রতিষ্ঠানের নাম</span></span><input id="f1" required></label>
+  <label><span><span class="en">District and address</span><span class="bn">জেলা ও ঠিকানা</span></span><input id="f2" required></label>
+  <label><span><span class="en">Preferred date</span><span class="bn">পছন্দের তারিখ</span></span><input id="f3" type="date" required></label>
+  <label><span><span class="en">Number of students</span><span class="bn">শিক্ষার্থীর সংখ্যা</span></span><input id="f4" type="number" min="1" required></label>
+  <label><span><span class="en">Your name and designation</span><span class="bn">আপনার নাম ও পদবি</span></span><input id="f5" required></label>
+  <label><span><span class="en">Mobile number</span><span class="bn">মোবাইল নম্বর</span></span><input id="f6" type="tel" required></label>
+  <div class="act">
+   <button class="btn d" type="submit" value="wa"><span class="en">Book on WhatsApp</span><span class="bn">WhatsApp-এ বুকিং করুন</span></button>
+   <button class="btn" type="submit" value="mail"><span class="en">Book by Email</span><span class="bn">ইমেইলে বুকিং করুন</span></button>
+  </div>
+ </form>
+</div></section>
+
+<section id="contact" class="alt"><div class="w">
+ <h2 class="rv"><span class="en">Contact</span><span class="bn">যোগাযোগ</span></h2>
+ <div class="cl">
+  <a class="btn d" href="tel:+8801728266444">📞 +880 1728-266444</a>
+  <a class="btn" href="https://wa.me/8801728266444" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn" href="mailto:manushp.2016@gmail.com">manushp.2016@gmail.com</a>
+ </div>
+ <div class="cl">
+  <a class="btn" href="https://www.facebook.com/manushhoup/" target="_blank" rel="noopener">Facebook</a>
+  <a class="btn" href="https://www.linkedin.com/company/manushhoup" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="btn" href="https://www.youtube.com/@manushhoup" target="_blank" rel="noopener">YouTube</a>
+ </div>
+</div></section>
+
+<section id="terms"><div class="w two" style="align-items:start">
+ <div class="rv"><h2><span class="en">Terms &amp; Conditions</span><span class="bn">শর্তাবলি</span></h2>
+ <details class="t" open><summary><span class="en">Read the terms</span><span class="bn">শর্তগুলো দেখুন</span></summary><ul>
+  <li><span class="en">The session is conducted using a projector.</span><span class="bn">প্রজেক্টরের মাধ্যমে সেশন পরিচালনা করা হবে।</span></li>
+  <li><span class="en">The session fee is BDT 10,500 (regular BDT 15,000). Outside Dhaka, travel fare and lunch are provided by the institution.</span><span class="bn">সেশন ফি ১০,৫০০ টাকা (নিয়মিত ১৫,০০০ টাকা)। ঢাকার বাইরে হলে যাতায়াত ভাড়া ও দুপুরের খাবার প্রতিষ্ঠান প্রদান করবে।</span></li>
+  <li><span class="en">A booking request is confirmed only after our reply.</span><span class="bn">আমাদের উত্তর পাওয়ার পরই বুকিং নিশ্চিত হবে।</span></li>
+  <li><span class="en">Date and time are fixed by mutual agreement and may change for unavoidable reasons, with notice.</span><span class="bn">তারিখ ও সময় দুই পক্ষের সম্মতিতে ঠিক হবে। অনিবার্য কারণে আগে জানিয়ে পরিবর্তন হতে পারে।</span></li>
+  <li><span class="en">The institution provides the venue, and its teachers stay present during the session.</span><span class="bn">প্রতিষ্ঠান সেশনের স্থান দেবে এবং সেশন চলাকালে শিক্ষকরা উপস্থিত থাকবেন।</span></li>
+  <li><span class="en">Website text, logo and pictures may not be used commercially without permission.</span><span class="bn">অনুমতি ছাড়া ওয়েবসাইটের লেখা, লোগো ও ছবি বাণিজ্যিকভাবে ব্যবহার করা যাবে না।</span></li>
+ </ul></details></div>
+ <div class="rv" id="privacy"><h2><span class="en">Privacy Policy</span><span class="bn">গোপনীয়তা নীতি</span></h2>
+ <details class="t" open><summary><span class="en">Read the policy</span><span class="bn">নীতিগুলো দেখুন</span></summary><ul>
+  <li><span class="en">The booking form does not store your details on this website. It places them in a WhatsApp message or email that you send yourself.</span><span class="bn">বুকিং ফর্মের তথ্য এই ওয়েবসাইটে জমা থাকে না। তথ্যগুলো WhatsApp বা ইমেইল বার্তায় বসে, যা আপনি নিজে পাঠান।</span></li>
+  <li><span class="en">We use what you send only to arrange the session and do not sell it.</span><span class="bn">আপনার পাঠানো তথ্য শুধু সেশন আয়োজনে ব্যবহার করি, বিক্রি করি না।</span></li>
+  <li><span class="en">Your language choice is saved in your own browser.</span><span class="bn">আপনার বেছে নেওয়া ভাষা আপনার ব্রাউজারেই সংরক্ষিত থাকে।</span></li>
+  <li><span class="en">We count visits (page views, country, device type) with GoatCounter. It uses no cookies and does not track you across other sites.</span><span class="bn">GoatCounter দিয়ে ভিজিট গণনা করা হয় (পেজ ভিউ, দেশ, ডিভাইসের ধরন)। এটি কুকি ব্যবহার করে না এবং অন্য সাইটে আপনাকে অনুসরণ করে না।</span></li>
+  <li><span class="en">Google Fonts, WhatsApp and social links follow their own privacy policies.</span><span class="bn">Google Fonts, WhatsApp ও সোশ্যাল লিংকের নিজস্ব গোপনীয়তা নীতি প্রযোজ্য।</span></li>
+  <li><span class="en">We do not ask children for personal information.</span><span class="bn">আমরা শিশুদের কাছে ব্যক্তিগত তথ্য চাই না।</span></li>
+ </ul></details></div>
+</div></section>
+
+<footer><div class="w">© 2026 <span class="en">Manush Hou Prothome. All rights reserved.</span><span class="bn">মানুষ হও প্রথমে। সর্বস্বত্ব সংরক্ষিত।</span><br>Designed &amp; Developed by <a href="https://facebook.com/nawvo" target="_blank" rel="noopener">Md. Liton Shikder</a></div></footer>
+
+<script src="app.js?v=3"></script>
+</body>
+</html>
