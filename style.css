@@ -177,3 +177,8 @@ details.t ul{line-height:1.65}
 .frame,.bsl{background-image:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0) 45%);box-shadow:inset 0 2px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(0,0,0,.35),0 8px 0 #03170f,0 20px 30px rgba(0,0,0,.5)}
 /* fee box */
 .price{background-image:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,0) 45%),linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:auto,44px 44px,44px 44px;box-shadow:inset 0 2px 0 rgba(255,255,255,.2),inset 0 -3px 0 rgba(0,0,0,.35),0 8px 0 #03170f,0 20px 28px rgba(0,0,0,.45)}
+
+/* bigger brand name in navbar */
+.brand{font-size:1.9rem;line-height:1.1;gap:12px}
+@media(max-width:900px){.brand{font-size:1.4rem}}
+@media(max-width:420px){.brand{font-size:1.1rem;gap:8px}}
