@@ -122,3 +122,8 @@ body{background-image:linear-gradient(var(--olive-grid) 1px,transparent 1px),lin
 .price,footer{background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:44px 44px}
 .vph{background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(135deg,#14513f,#0e3b2e);background-size:44px 44px,44px 44px,auto}
 details.t{border-bottom-color:rgba(14,59,46,.2)}
+
+/* nav booking button (olive, rectangle) */
+.nbk{flex-shrink:0;white-space:nowrap;display:inline-flex;align-items:center;padding:10px 22px;border-radius:6px;background:var(--ink);color:#fff;border:1.5px solid var(--ink);font:600 .98rem var(--sans);text-decoration:none;transition:.2s}
+.nbk:hover{background:var(--ink2);border-color:var(--ink2);transform:translateY(-2px)}
+@media(max-width:900px){.nbk{padding:7px 12px;font-size:.85rem}}
