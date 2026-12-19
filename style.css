@@ -182,3 +182,9 @@ details.t ul{line-height:1.65}
 .brand{font-size:1.9rem;line-height:1.1;gap:12px}
 @media(max-width:900px){.brand{font-size:1.4rem}}
 @media(max-width:420px){.brand{font-size:1.1rem;gap:8px}}
+
+/* navbar logo 56px + brand text 2.4rem */
+.brand{font-size:2.4rem}
+.brand img{width:56px;height:56px}
+@media(max-width:900px){.brand{font-size:1.4rem}.brand img{width:46px;height:46px}}
+@media(max-width:420px){.brand{font-size:1.1rem}.brand img{width:38px;height:38px}}
