@@ -160,3 +160,9 @@ footer{border-top:1px solid rgba(255,255,255,.14)}
 details.t{border-bottom-color:rgba(255,255,255,.2)}
 summary{color:#fff}
 details.t ul{color:#cfe0d8}
+
+/* terms & privacy refinements */
+details.t li b{color:#fff}
+details.t li a{color:var(--gold);font-weight:600}
+details.t ul{line-height:1.65}
+.upd{margin-top:14px;font-size:.85rem;color:#a9c2b6}
