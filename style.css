@@ -130,3 +130,33 @@ details.t{border-bottom-color:rgba(14,59,46,.2)}
 
 /* banner frames: white border -> olive */
 .frame,.bsl{background:var(--ink);border-color:var(--ink)}
+
+/* ===== full-site olive background (dark) ===== */
+body{background-color:var(--ink);color:#e3ece6;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:44px 44px}
+.card,.sg,.ls2,.sl,.bsl,.frame{color:var(--txt)}
+h2{color:#fff}
+.lead,.cap{color:#cfe0d8}
+.ck li:before{background:var(--gold);color:var(--ink)}
+/* nav */
+.top{background:rgba(14,59,46,.92);border-bottom-color:rgba(255,255,255,.14)}
+.brand,.links a,.burger{color:#fff}
+.links a:hover{background:rgba(255,255,255,.12)}
+.nbk{background:var(--ink2);border-color:rgba(255,255,255,.55)}
+.nbk:hover{background:#1d6a53;border-color:#fff}
+@media(max-width:900px){.links{background:var(--ink)}}
+/* banner frames on dark bg */
+.frame,.bsl{border-color:rgba(255,255,255,.25)}
+.dots i{background:rgba(255,255,255,.35)}.dots i.on{background:var(--gold)}
+/* alternate sections: slightly lighter olive */
+.alt{background-color:var(--ink2);background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:44px 44px}
+.cl .btn{border-color:#fff;color:#fff}
+.cl .btn:hover{background:#fff;color:var(--ink)}
+.cl .btn.d{background:#fff;color:var(--ink)}
+.cl .btn.d:hover{background:#e8efe9}
+/* price + footer stay distinct */
+.price{background-color:#0a2c22;border:1px solid rgba(255,255,255,.18)}
+footer{border-top:1px solid rgba(255,255,255,.14)}
+/* terms */
+details.t{border-bottom-color:rgba(255,255,255,.2)}
+summary{color:#fff}
+details.t ul{color:#cfe0d8}
