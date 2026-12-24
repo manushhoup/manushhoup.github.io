@@ -292,4 +292,61 @@ details.t:hover,
 .qmeta{color:#cbd5e1;font-size:12.5px}
 .qpbtn{
   padding:6px 12px;border-radius:9px;
-  border:1px solid rgba
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.1);color:#fff;
+  font-size:12px;font-weight:600;cursor:pointer;
+}
+.qpbtn:hover{background:rgba(255,255,255,.2)}
+.qprog{height:3px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:10px}
+.qprog i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--green-bright),var(--crimson))}
+
+/* Agenda */
+.agbar{display:flex;gap:6px;margin:18px 0 22px}
+.agbar i{
+  display:grid;place-items:center;height:32px;border-radius:10px;
+  background:linear-gradient(90deg,rgba(11,77,162,.14),rgba(59,158,0,.16));
+  border:1px solid var(--border);color:var(--royal-deep);font-style:normal;font-weight:700;font-size:13px;
+}
+.aglist{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.ag.card{display:grid;grid-template-columns:46px 1fr auto;gap:16px;align-items:center;padding:18px 22px}
+.ag .no{
+  display:grid;place-items:center;width:44px;height:44px;border-radius:12px;
+  background:rgba(59,158,0,.12);border:1px solid rgba(59,158,0,.32);color:#266800;font-weight:700;
+}
+.ag .mn{color:var(--royal);font-weight:700;white-space:nowrap}
+.agt{margin-top:16px;font-weight:700;color:var(--royal-deep)}
+
+/* Fee & booking */
+.now{font-size:34px;font-weight:800;color:var(--royal);margin:8px 0}
+.note{
+  margin-top:14px;padding:12px 16px;border-radius:12px;
+  background:rgba(107,62,30,.08);border:1px solid rgba(107,62,30,.28);color:var(--brown);
+}
+#bk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#bk label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:14px}
+#bk input{
+  background:#fff;color:var(--ink);border:1px solid var(--border);
+  border-radius:12px;padding:11px 13px;font-size:15px;
+}
+#bk input:focus{outline:none;border-color:var(--royal)}
+#bk .act{grid-column:1/-1;margin-top:6px}
+
+/* Contact & terms */
+.cl{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+details.t summary{cursor:pointer;font-weight:700;color:var(--royal-deep)}
+details.t ul{padding-left:18px;margin:14px 0 0;display:grid;gap:10px}
+details.t li{color:var(--muted)}
+details.t li b{color:var(--ink)}
+.upd{color:var(--muted);font-size:13px;margin-top:14px}
+
+/* Footer */
+footer{padding:36px 0;border-top:1px solid var(--border);background:#fff;text-align:center;color:var(--muted);font-size:14px}
+
+@media(max-width:860px){
+  .hg,.two,#bk{grid-template-columns:1fr}
+  .hero-box{padding:22px}
+  .stats .sg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .burger{display:inline-flex}
+  .links{display:none;width:100%;flex-direction:column;padding-top:8px}
+  .links.open{display:flex}
+}
