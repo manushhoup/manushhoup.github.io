@@ -16,12 +16,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=26">
+<link rel="stylesheet" href="style.css?v=27">
 </head>
 <body>
 <div class="top"><div class="w bar">
  <a class="brand" href="#home"><img src="logo.png?v=2" alt="Logo" onerror="this.style.display='none'"><span><span class="bn">মানুষ হও প্রথমে</span><span class="en">Manush Hou Prothome</span></span></a>
- <a class="nbk" href="#booking"><span class="en">Book a Session</span><span class="bn">সেশন বুকিং করুন</span></a>
  <nav class="links" id="lk">
   <a href="#about"><span class="en">About</span><span class="bn">সম্পর্কে</span></a>
   <a href="#pillars"><span class="en">Pillars</span><span class="bn">পাঁচ ভিত্তি</span></a>
@@ -30,12 +29,16 @@
   <a href="#contact"><span class="en">Contact</span><span class="bn">যোগাযোগ</span></a>
   <a href="#terms"><span class="en">Terms</span><span class="bn">শর্তাবলি</span></a>
  </nav>
+ <a class="nbk" href="#booking"><span class="en">Book a Session</span><span class="bn">সেশন বুকিং করুন</span></a>
+ <div class="lang-top notranslate" aria-label="Language switch">
+  <button type="button" data-l="bn">বাংলা</button>
+  <button type="button" data-l="en">EN</button>
+ </div>
  <button class="burger" id="bg" aria-label="Menu">☰</button>
 </div></div>
 
 <div class="w pre">
- <div class="ls2 notranslate"><b>Select Language / ভাষা নির্বাচন করুন</b><span><button data-l="bn">বাংলা</button><button data-l="en">English</button></span></div>
- <div class="frame"><img src="banner.jpg" alt="মানুষ হও প্রথমে, উপস্থাপনায় মোঃ লিটন শিকদার" onerror="this.closest('.pre').querySelector('.frame').remove()"></div>
+ <div class="frame box-3d"><img src="banner.jpg" alt="মানুষ হও প্রথমে, উপস্থাপনায় মোঃ লিটন শিকদার" onerror="this.closest('.pre').querySelector('.frame').remove()"></div>
 </div>
 
 <header class="hero" id="home"><div class="w hg">
@@ -43,8 +46,10 @@
   <img class="hl" src="logo.png?v=2" alt="মানুষ হও প্রথমে লোগো" onerror="this.remove()">
   <h1><span class="bn">মানুষ হও প্রথমে</span><span class="en">Manush Hou Prothome<small>Be Human First</small></span></h1>
   <p class="s"><span class="en">Raising the next generation with values, manners and compassion.</span><span class="bn">ভালো মূল্যবোধ, আদব-কায়দা ও মমতা দিয়ে গড়ে উঠুক আগামী প্রজন্ম।</span></p>
-  <a class="btn p" href="#booking"><span class="en">Invite us to your school/madrasa/institution</span><span class="bn">আপনার স্কুল/মাদ্রাসা/প্রতিষ্ঠানে আমন্ত্রণ জানান</span></a>
-  <a class="btn" href="#contact"><span class="en">Contact Us</span><span class="bn">যোগাযোগ</span></a>
+  <div class="hero-actions">
+   <a class="btn p" href="#booking"><span class="en">Invite us to your school/madrasa/institution</span><span class="bn">আপনার স্কুল/মাদ্রাসা/প্রতিষ্ঠানে আমন্ত্রণ জানান</span></a>
+   <a class="btn" href="#contact"><span class="en">Contact Us</span><span class="bn">যোগাযোগ</span></a>
+  </div>
   <p class="motto"><span class="en">“Respect people for who they are, not for the work they do.”</span><span class="bn">“মানুষকে সম্মান করো, তার কর্মকে নয়।”</span></p>
  </div>
  <div class="hero-box hero-right rv" data-idx="VIDEO">
@@ -53,15 +58,15 @@
 </div></header>
 
 <div class="w stats rv"><div class="sg">
- <div><b>45</b><span><span class="en">Minute sessions</span><span class="bn">মিনিটের সেশন</span></span></div>
- <div><b>&lt;16</b><span><span class="en">Student age</span><span class="bn">শিক্ষার্থীর বয়স</span></span></div>
- <div><b>5</b><span><span class="en">Core pillars</span><span class="bn">মূল ভিত্তি</span></span></div>
- <div><b>🇧🇩</b><span><span class="en">All over Bangladesh</span><span class="bn">সারা বাংলাদেশ</span></span></div>
+ <div class="stat-box"><b>45</b><span><span class="en">Minute sessions</span><span class="bn">মিনিটের সেশন</span></span></div>
+ <div class="stat-box"><b>&lt;16</b><span><span class="en">Student age</span><span class="bn">শিক্ষার্থীর বয়স</span></span></div>
+ <div class="stat-box"><b>5</b><span><span class="en">Core pillars</span><span class="bn">মূল ভিত্তি</span></span></div>
+ <div class="stat-box"><b>🇧🇩</b><span><span class="en">All over Bangladesh</span><span class="bn">সারা বাংলাদেশ</span></span></div>
 </div></div>
 
 <section class="bs"><div class="w rv">
- <div class="sec-box">
-  <div class="bsl"><div class="bsv"><div class="bt" id="bt"></div></div><button class="nv" id="bp" aria-label="Previous">‹</button><button class="nv r" id="bnx" aria-label="Next">›</button></div>
+ <div class="sec-box banner-box">
+  <div class="bsl box-3d"><div class="bsv"><div class="bt" id="bt"></div></div><button class="nv" id="bp" aria-label="Previous">‹</button><button class="nv r" id="bnx" aria-label="Next">›</button></div>
   <div class="dots" id="bd"></div>
  </div>
 </div></section>
@@ -106,8 +111,8 @@
    <h2><span class="en">Why MHP</span><span class="bn">কেন MHP</span></h2>
    <span class="sec-tag">03 · WHY MHP</span>
   </div>
-  <div class="two" style="align-items:start">
-   <div class="rv">
+  <div class="two" style="align-items:stretch">
+   <div class="rv inner-panel">
     <ul class="ck">
      <li><span class="en">Character comes before career.</span><span class="bn">ক্যারিয়ারের আগে চরিত্র।</span></li>
      <li><span class="en">Short, simple 45-minute sessions that fit a school day.</span><span class="bn">স্কুলের রুটিনে সহজে মানানো ৪৫ মিনিটের সংক্ষিপ্ত সেশন।</span></li>
@@ -115,7 +120,7 @@
      <li><span class="en">Respect for every person, whatever their work.</span><span class="bn">পেশা যা-ই হোক, প্রত্যেক মানুষকে সম্মান।</span></li>
     </ul>
    </div>
-   <div class="rv">
+   <div class="rv inner-panel">
     <div class="sl" id="sl"><img id="si" src="q1.jpg" alt="প্রতিষ্ঠাতার বাণী"><button class="nv" id="sp" aria-label="Previous">‹</button><button class="nv r" id="sn" aria-label="Next">›</button></div>
     <div class="dots" id="dt"></div>
     <p class="cap"><span class="en">Words from the Founder · tap image to view full size</span><span class="bn">প্রতিষ্ঠাতার বাণী · পুরো ছবি দেখতে চাপ দিন</span></p>
@@ -169,12 +174,12 @@
   </div>
   <p class="lead" style="margin-bottom:22px"><span class="en">Fill in the form and send it by WhatsApp or email. Your booking is confirmed only after we reply.</span><span class="bn">ফর্ম পূরণ করে WhatsApp বা ইমেইলে পাঠান। আমাদের উত্তর পাওয়ার পর বুকিং নিশ্চিত হবে।</span></p>
   <form id="bk" class="card rv" data-idx="BOOK">
-   <label><span><span class="en">Institution name</span><span class="bn">প্রতিষ্ঠানের নাম</span></span><input id="f1" required></label>
-   <label><span><span class="en">District and address</span><span class="bn">জেলা ও ঠিকানা</span></span><input id="f2" required></label>
-   <label><span><span class="en">Preferred date</span><span class="bn">পছন্দের তারিখ</span></span><input id="f3" type="date" required></label>
-   <label><span><span class="en">Number of students</span><span class="bn">শিক্ষার্থীর সংখ্যা</span></span><input id="f4" type="number" min="1" required></label>
-   <label><span><span class="en">Your name and designation</span><span class="bn">আপনার নাম ও পদবি</span></span><input id="f5" required></label>
-   <label><span><span class="en">Mobile number</span><span class="bn">মোবাইল নম্বর</span></span><input id="f6" type="tel" required></label>
+   <label class="field-box"><span><span class="en">Institution name</span><span class="bn">প্রতিষ্ঠানের নাম</span></span><input id="f1" required></label>
+   <label class="field-box"><span><span class="en">District and address</span><span class="bn">জেলা ও ঠিকানা</span></span><input id="f2" required></label>
+   <label class="field-box"><span><span class="en">Preferred date</span><span class="bn">পছন্দের তারিখ</span></span><input id="f3" type="date" required></label>
+   <label class="field-box"><span><span class="en">Number of students</span><span class="bn">শিক্ষার্থীর সংখ্যা</span></span><input id="f4" type="number" min="1" required></label>
+   <label class="field-box"><span><span class="en">Your name and designation</span><span class="bn">আপনার নাম ও পদবি</span></span><input id="f5" required></label>
+   <label class="field-box"><span><span class="en">Mobile number</span><span class="bn">মোবাইল নম্বর</span></span><input id="f6" type="tel" required></label>
    <div class="act">
     <button class="btn p" type="submit" value="mail"><span class="en">Book by Email</span><span class="bn">ইমেইলে বুকিং করুন</span></button>
    </div>
@@ -201,7 +206,7 @@
  </div>
 </div></section>
 
-<section id="terms"><div class="w two" style="align-items:start">
+<section id="terms"><div class="w two" style="align-items:stretch">
  <div class="sec-box rv">
   <div class="sec-head">
    <h2><span class="en">Terms &amp; Conditions</span><span class="bn">শর্তাবলি</span></h2>
@@ -247,8 +252,14 @@
  </div>
 </div></section>
 
-<footer><div class="w">© 2026 <span class="en">Manush Hou Prothome. All rights reserved.</span><span class="bn">মানুষ হও প্রথমে। সর্বস্বত্ব সংরক্ষিত।</span><br>Designed &amp; Developed by <a href="https://facebook.com/nawvo" target="_blank" rel="noopener">Md. Liton Shikder</a></div></footer>
+<footer>
+ <div class="w footer-box">
+  <div class="ft-left">© 2026 <span class="en">Manush Hou Prothome. All rights reserved.</span><span class="bn">মানুষ হও প্রথমে। সর্বস্বত্ব সংরক্ষিত।</span></div>
+  <div class="ft-center" id="visit-slot"></div>
+  <div class="ft-right">Designed &amp; Developed by <a href="https://facebook.com/nawvo" target="_blank" rel="noopener">Md. Liton Shikder</a></div>
+ </div>
+</footer>
 
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
