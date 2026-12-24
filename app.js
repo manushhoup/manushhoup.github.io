@@ -10,22 +10,87 @@ $('#lk').onclick=function(){this.classList.remove('open')};
 /* reveal */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
-/* slider: auto-detects q1.jpg ... q20.jpg */
-var imgs=[],i=0,si=$('#si'),dt=$('#dt'),tm;
-function show(n){i=(n+imgs.length)%imgs.length;si.src=imgs[i];[].forEach.call(dt.children,function(d,k){d.className=k===i?'on':''})}
-function start(){clearInterval(tm);if(imgs.length>1)tm=setInterval(function(){show(i+1)},4000)}
-function build(){if(!imgs.length){$('#sl').style.display='none';return}
- dt.innerHTML=imgs.map(function(){return'<i></i>'}).join('');show(0);start();
- if(imgs.length<2){$('#sp').style.display=$('#sn').style.display='none'}}
+
+/* slider: auto-detects q1.jpg ... q20.jpg + 4s auto-slide + pause/play + quote bar */
+var imgs=[],i=0,si=$('#si'),dt=$('#dt'),tm,paused=false;
+var quotes=[
+  {bn:'“মানুষকে সম্মান করো, তার কর্মকে নয়।”',en:'“Respect people for who they are, not for the work they do.”'},
+  {bn:'“ডিগ্রির আগে দরকার ভালো মানুষ হওয়া।”',en:'“Good character comes before any degree.”'},
+  {bn:'“সততা ও সহমর্মিতাই প্রকৃত নেতৃত্ব।”',en:'“Honesty and empathy are true leadership.”'},
+  {bn:'“শুনতে শিখলে, বুঝতেও শেখা যায়।”',en:'“When you learn to listen, you learn to understand.”'},
+  {bn:'“ছোট্ট ভালো কাজই বড় পরিবর্তন আনে।”',en:'“Small acts of goodness create big change.”'}
+];
+var slBox=$('#sl'),qBar,pBtn,progFill;
+if(slBox){
+  qBar=document.createElement('div');
+  qBar.className='qbar';
+  slBox.appendChild(qBar);
+
+  var foot=document.createElement('div');
+  foot.className='qfoot';
+  foot.innerHTML='<span class="qmeta"><span class="bn">প্রতিষ্ঠাতার বাণী</span><span class="en">Founder’s Quote</span></span><button type="button" class="qpbtn" id="qtoggle">Pause</button>';
+  slBox.appendChild(foot);
+  pBtn=foot.querySelector('#qtoggle');
+
+  var prog=document.createElement('div');
+  prog.className='qprog';
+  prog.innerHTML='<i></i>';
+  slBox.appendChild(prog);
+  progFill=prog.querySelector('i');
+}
+
+function renderQuote(idx){
+  if(!qBar)return;
+  var q=quotes[idx%quotes.length];
+  qBar.innerHTML='<span class="bn">'+q.bn+'</span><span class="en">'+q.en+'</span>';
+}
+function resetProg(){
+  if(!progFill)return;
+  progFill.style.transition='none';
+  progFill.style.width='0%';
+  progFill.offsetWidth;
+  if(!paused){
+    progFill.style.transition='width 4s linear';
+    progFill.style.width='100%';
+  }
+}
+function show(n){
+  if(!imgs.length)return;
+  i=(n+imgs.length)%imgs.length;
+  si.src=imgs[i];
+  [].forEach.call(dt.children,function(d,k){d.className=k===i?'on':''});
+  renderQuote(i);
+  resetProg();
+}
+function start(){
+  clearInterval(tm);
+  resetProg();
+  if(imgs.length>1&&!paused){
+    tm=setInterval(function(){show(i+1)},4000);
+  }
+}
+function build(){
+  if(!imgs.length){$('#sl').style.display='none';return}
+  dt.innerHTML=imgs.map(function(){return'<i></i>'}).join('');
+  show(0);start();
+  if(imgs.length<2){$('#sp').style.display=$('#sn').style.display='none'}
+}
 var n=1,found=[];
 (function probe(){if(n>20)return fin();var im=new Image(),u='q'+n+'.jpg';
  im.onload=function(){found.push(u);n++;probe()};im.onerror=fin;im.src=u})();
 function fin(){imgs=found;build()}
-$('#sp').onclick=function(){show(i-1);start()};$('#sn').onclick=function(){show(i+1);start()};
+$('#sp').onclick=function(){show(i-1);start()};
+$('#sn').onclick=function(){show(i+1);start()};
 si.onclick=function(){window.open(imgs[i],'_blank')};
-/* ===== SESSION VIDEO SETTINGS (edit here) =====
-   Option 1: upload a file named session.mp4 to GitHub (same folder as index.html)
-   Option 2: paste a YouTube link or video ID inside the quotes below (best for big videos) */
+if(pBtn){
+  pBtn.onclick=function(){
+    paused=!paused;
+    pBtn.textContent=paused?'Play':'Pause';
+    start();
+  };
+}
+
+/* ===== SESSION VIDEO SETTINGS (edit here) ===== */
 var VIDEO={youtube:'',file:'session.mp4'};
 (function(){var box=$('#vid'),ph='<div class="vph"><b>▶</b><span class="en">Session video coming soon</span><span class="bn">সেশনের ভিডিও শীঘ্রই আসছে</span></div>';
 box.innerHTML=ph;
@@ -33,12 +98,13 @@ if(VIDEO.youtube){var m=VIDEO.youtube.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)
  box.innerHTML='<iframe src="https://www.youtube.com/embed/'+id+'?rel=0" title="Session video" loading="lazy" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe>';return}
 var v=document.createElement('video');v.controls=true;v.preload='metadata';v.setAttribute('playsinline','');
 v.onloadedmetadata=function(){box.innerHTML='';box.appendChild(v)};v.onerror=function(){box.innerHTML=ph};v.src=VIDEO.file})();
-/* big banner slider: slides left to right */
+
+/* big banner slider */
 (function(){var L=['values.png','manners.png','empathy.png'],ok=[],left=L.length,bt=$('#bt'),bd=$('#bd'),n,i,t,busy=false;
 function pos(a){bt.style.transition=a?'':'none';bt.style.transform='translateX(-'+i*100+'%)';
  [].forEach.call(bd.children,function(d,j){d.className=j===(n-i)%n?'on':''});}
 function step(d){if(busy)return;if(d>0&&i===n){i=0;pos(false);bt.offsetWidth}busy=true;i+=d;pos(true)}
-function auto(){clearInterval(t);if(n>1)t=setInterval(function(){step(-1)},4500)}
+function auto(){clearInterval(t);if(n>1)t=setInterval(function(){step(-1)},4000)}
 function run(){ok=L.filter(function(u){return ok.indexOf(u)>-1});n=ok.length;
  if(!n){$('.bs').remove();return}
  var dom=[ok[0]].concat(ok.slice(1).reverse(),[ok[0]]);
@@ -52,6 +118,7 @@ function run(){ok=L.filter(function(u){return ok.indexOf(u)>-1});n=ok.length;
  var b=$('.bsl');b.onmouseenter=function(){clearInterval(t)};b.onmouseleave=auto;auto()}
 L.forEach(function(u){var x=new Image();x.onload=function(){ok.push(u);if(!--left)run()};x.onerror=function(){if(!--left)run()};x.src=u});
 })();
+
 /* booking */
 $('#bk').addEventListener('submit',function(e){e.preventDefault();
  var v=function(id){return $('#'+id).value.trim()};
@@ -64,19 +131,11 @@ $('#bk').addEventListener('submit',function(e){e.preventDefault();
 });
 })();
 
-/* ===== VISITOR STATS (GoatCounter, free) =====
-   1) Sign up at goatcounter.com and choose a site code (example: manushhoup)
-   2) Put that code between the quotes below. Leave it empty to keep stats off.
-   3) Your visitor summary is at https://YOURCODE.goatcounter.com */
+/* VISITOR STATS (GoatCounter) */
 var COUNTER='manushhoup';
 if(COUNTER){var gc=document.createElement('script');gc.async=true;gc.src='https://gc.zgo.at/count.js';
  gc.setAttribute('data-goatcounter','https://'+COUNTER+'.goatcounter.com/count');document.head.appendChild(gc)}
 
-/* ===== SHOW VISIT COUNT ON THE SITE =====
-   'me'  = only you see it: open  manushhoup.github.io/#visits
-   'all' = everyone sees it in the footer
-   ''    = off
-   Also turn on in GoatCounter: Settings > Site > "Allow adding visitor counts on your website" */
 var SHOW_VISITORS='all';
 if(COUNTER&&(SHOW_VISITORS==='all'||(SHOW_VISITORS==='me'&&location.hash==='#visits'))){
  fetch('https://'+COUNTER+'.goatcounter.com/counter/TOTAL.json').then(function(r){return r.json()}).then(function(d){
